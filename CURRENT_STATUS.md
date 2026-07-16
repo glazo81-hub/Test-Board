@@ -6,6 +6,7 @@ Clasificación basada en lectura completa de los archivos fuente ejecutables, va
 
 ## FUNCIONANDO
 
+- Git está operativo en la rama `main`. El baseline estable inicial corresponde al commit `4b6221b59623836d6c292d31e14af8bf74874dbc`.
 - Los archivos `app.js`, `relay_bridge.js`, `io_bridge.js` y `hmi_bridge_manager.js` pasan `node --check`.
 - `devices.json`, `device-info.json`, `s3-logic.json`, `slideshow.json` y `training-timeline.json` se parsean como JSON válido.
 - Existe un punto de entrada HTML con CSS y JavaScript enlazados.
@@ -56,9 +57,10 @@ Clasificación basada en lectura completa de los archivos fuente ejecutables, va
 
 ## Errores y riesgos observados
 
+- La contraseña administrativa predeterminada `admin` forma parte del prototipo actual y debe cambiarse antes de publicar el repositorio o utilizar el sistema en producción.
 - El lanzador y el mensaje de Web Serial no coinciden sobre `file://` frente a localhost.
 - La contraseña administrativa se guarda en `localStorage` y tiene `admin` como valor predeterminado; es apropiado tratarlo como prototipo, no como control de seguridad robusto.
 - Los servicios locales permiten CORS `*`; amplía el acceso desde páginas del equipo al puente local.
 - Los servicios dependen de direcciones de red fijas por defecto y timeouts de 2500 ms.
 - No hay pruebas automatizadas de regresión del HMI ni `package.json` con comandos de test.
-- El directorio contiene `.git`, pero `git status` respondió que no es un repositorio Git válido desde la carpeta principal; no hay una línea base Git utilizable confirmada.
+- El repositorio Git local quedó inicializado de forma segura y dispone de un baseline verificable; todavía no tiene ningún repositorio remoto configurado.
