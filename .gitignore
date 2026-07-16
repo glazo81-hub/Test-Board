@@ -1,0 +1,16 @@
+tmp/
+work/
+.agents/
+.claude/
+.codex/
+outputs/downloads/*.zip
+outputs/hmi_visual_prototype/tmp_lm6000_eqp_extract/
+
+**/__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+*.temp
+Thumbs.db
+.DS_Store
