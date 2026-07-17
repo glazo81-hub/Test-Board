@@ -2159,7 +2159,7 @@ h1 {
 
 .lms100-package {
   grid-template-columns: 220px minmax(0, 1fr);
-  gap: 12px;
+  gap: 48px;
   aspect-ratio: 2.18 / 1;
   max-width: 1360px;
   width: 100%;
@@ -2170,7 +2170,7 @@ h1 {
 }
 
 .lms100-package::before {
-  inset: 118px 12px 20px 244px;
+  inset: 118px 12px 20px 280px;
 }
 
 .lms100-package::after {
@@ -2276,20 +2276,21 @@ h1 {
   fill: #e8fbff;
   opacity: 0.92;
   transform-origin: 50% 100%;
-  transition: transform 1.6s ease, opacity 1.6s ease;
+  transition: transform 12s ease-in, opacity 12s ease-in;
 }
 
-#lms100-view.co2-main-discharging .lms100-co2-bottle-fill,
-#lms100-view.co2-reserve-discharging .lms100-co2-bottle-fill,
+#lms100-view.lms100-co2-release-active .lms100-co2-bottle-fill {
+  animation: lms100BottleDrain 22s ease-in forwards;
+}
+
 #lms100-view.co2-main-empty .lms100-co2-bottle-fill,
 #lms100-view.co2-reserve-empty .lms100-co2-bottle-fill {
-  transform: scaleY(0.08);
-  opacity: 0.35;
+  animation-fill-mode: forwards;
 }
 
 .lms100-co2-piping {
   position: absolute;
-  inset: 118px 12px 20px 244px;
+  inset: 118px 12px 20px 280px;
   width: auto;
   height: auto;
   overflow: visible;
@@ -2389,6 +2390,84 @@ h1 {
 .co2-reserve-discharging .co2-room-fill,
 .co2-reserve-empty .co2-room-fill {
   animation: co2RoomReserveFill 24s ease-out forwards;
+}
+
+#lms100-view .co2-room-fill {
+  inset: 10px 2px;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at 28% 18%, rgba(246, 255, 255, 0.0) 0%, transparent 18%),
+    radial-gradient(ellipse at 70% 18%, rgba(246, 255, 255, 0.0) 0%, transparent 18%),
+    radial-gradient(ellipse at 30% 82%, rgba(246, 255, 255, 0.0) 0%, transparent 18%),
+    radial-gradient(ellipse at 70% 82%, rgba(246, 255, 255, 0.0) 0%, transparent 18%),
+    linear-gradient(90deg, rgba(230, 248, 255, 0.0), rgba(230, 248, 255, 0.0));
+}
+
+#lms100-view.lms100-co2-release-active .co2-room-fill {
+  animation: lms100Co2MistBuild 34s ease-out forwards;
+}
+
+#lms100-view.co2-main-empty .co2-room-fill,
+#lms100-view.co2-reserve-empty .co2-room-fill {
+  animation-fill-mode: forwards;
+}
+
+@keyframes lms100BottleDrain {
+  0% {
+    transform: scaleY(1);
+    opacity: 0.92;
+  }
+  40% {
+    transform: scaleY(0.62);
+    opacity: 0.82;
+  }
+  72% {
+    transform: scaleY(0.26);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scaleY(0.08);
+    opacity: 0.28;
+  }
+}
+
+@keyframes lms100Co2MistBuild {
+  0% {
+    opacity: 0;
+    background:
+      radial-gradient(ellipse at 28% 18%, rgba(246, 255, 255, 0.0) 0%, transparent 18%),
+      radial-gradient(ellipse at 70% 18%, rgba(246, 255, 255, 0.0) 0%, transparent 18%),
+      radial-gradient(ellipse at 30% 82%, rgba(246, 255, 255, 0.0) 0%, transparent 18%),
+      radial-gradient(ellipse at 70% 82%, rgba(246, 255, 255, 0.0) 0%, transparent 18%),
+      linear-gradient(90deg, rgba(230, 248, 255, 0.0), rgba(230, 248, 255, 0.0));
+  }
+  22% {
+    opacity: 0.24;
+    background:
+      radial-gradient(ellipse at 28% 18%, rgba(246, 255, 255, 0.35) 0%, rgba(246, 255, 255, 0.16) 12%, transparent 24%),
+      radial-gradient(ellipse at 70% 18%, rgba(246, 255, 255, 0.31) 0%, rgba(246, 255, 255, 0.15) 12%, transparent 24%),
+      radial-gradient(ellipse at 30% 82%, rgba(246, 255, 255, 0.25) 0%, rgba(246, 255, 255, 0.12) 12%, transparent 24%),
+      radial-gradient(ellipse at 70% 82%, rgba(246, 255, 255, 0.24) 0%, rgba(246, 255, 255, 0.12) 12%, transparent 24%),
+      linear-gradient(90deg, rgba(230, 248, 255, 0.02), rgba(230, 248, 255, 0.08));
+  }
+  62% {
+    opacity: 0.36;
+    background:
+      radial-gradient(ellipse at 28% 18%, rgba(246, 255, 255, 0.36) 0%, rgba(246, 255, 255, 0.18) 20%, transparent 40%),
+      radial-gradient(ellipse at 70% 18%, rgba(246, 255, 255, 0.34) 0%, rgba(246, 255, 255, 0.17) 20%, transparent 40%),
+      radial-gradient(ellipse at 30% 82%, rgba(246, 255, 255, 0.29) 0%, rgba(246, 255, 255, 0.15) 22%, transparent 44%),
+      radial-gradient(ellipse at 70% 82%, rgba(246, 255, 255, 0.28) 0%, rgba(246, 255, 255, 0.14) 22%, transparent 44%),
+      linear-gradient(90deg, rgba(230, 248, 255, 0.08), rgba(240, 252, 255, 0.22) 45%, rgba(230, 248, 255, 0.12));
+  }
+  100% {
+    opacity: 0.42;
+    background:
+      radial-gradient(ellipse at 28% 18%, rgba(246, 255, 255, 0.34) 0%, rgba(246, 255, 255, 0.18) 19%, transparent 38%),
+      radial-gradient(ellipse at 70% 18%, rgba(246, 255, 255, 0.32) 0%, rgba(246, 255, 255, 0.17) 20%, transparent 40%),
+      radial-gradient(ellipse at 30% 82%, rgba(246, 255, 255, 0.27) 0%, rgba(246, 255, 255, 0.14) 22%, transparent 44%),
+      radial-gradient(ellipse at 70% 82%, rgba(246, 255, 255, 0.26) 0%, rgba(246, 255, 255, 0.14) 22%, transparent 44%),
+      linear-gradient(90deg, rgba(230, 248, 255, 0.15), rgba(240, 252, 255, 0.34) 45%, rgba(230, 248, 255, 0.2));
+  }
 }
 
 .countdown-box.allestec-countdown-box {

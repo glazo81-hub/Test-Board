@@ -5,7 +5,10 @@ Fecha de inspección inicial: 2026-07-16.
 Actualización 2026-07-17:
 
 - Rama de trabajo actual: `fix/eqp-lms100-logic-co2-layout`.
-- LMS100 PA: se completó el sistema visual CO2 del skid/header según el drawing `LMS100.pdf` páginas 1, 10 y 15: 14 botellas, manifold común, cuatro SOV, block valve `ZSC-3064`, pressure switches `PSHH-3048`/`PSH-3057`, purge acknowledge `HS-3063`, header perimetral y cuatro boquillas conectadas.
+- LMS100 PA: se refinó la visual CO2 para usar una sola línea superior cercana al enclosure, con cuatro ramas verticales a boquillas, eliminando el loop perimetral anterior.
+- LMS100 PA: el CO2 skid quedó más separado del enclosure; `ZSC-3064`, `PSHH-3048` y `PSH-3057` se muestran fuera del enclosure sobre la línea entre skid y header.
+- LMS100 PA: el vaciado de las 14 botellas y el mist CO2 usan animación progresiva aislada por clases LMS100, con descarga desde boquillas y cobertura parcial/transparente de la turbina.
+- LMS100 PA: se completó el sistema visual CO2 del skid/header según el drawing `LMS100.pdf` páginas 1, 10 y 15: 14 botellas, manifold común, cuatro SOV, block valve `ZSC-3064`, pressure switches `PSHH-3048`/`PSH-3057`, purge acknowledge `HS-3063`, header superior y cuatro boquillas conectadas.
 - LMS100 PA: se corrigieron los tags CO2 que no coincidían con el drawing (`ZS-3064`, `PSH-3048`, `PSHH-3050`) a `ZSC-3064`, `PSHH-3048` y `PSH-3057`.
 - LMS100 PA: se conserva la lógica de descarga única; `SOV-3059`, `SOV-3060`, `SOV-3061` y `SOV-3062` se activan juntos después del timer de 30 segundos y la interfaz no muestra MAIN/RESERVE para esa representación.
 - Validación de esta corrección: `node --check outputs\hmi_visual_prototype\app.js`, `node outputs\hmi_visual_prototype\tools\validate-architecture.js` y revisión estructural de HTML/JS confirmando 4 nozzles, tags nuevos presentes y tags LMS100 antiguos ausentes.

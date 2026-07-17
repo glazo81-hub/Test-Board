@@ -1591,6 +1591,7 @@ function renderLms100Co2VisualState() {
   view.classList.toggle("co2-main-empty", lms100Co2Stage === "complete");
   view.classList.toggle("co2-reserve-discharging", lms100Co2Stage === "discharge");
   view.classList.toggle("co2-reserve-empty", lms100Co2Stage === "complete");
+  view.classList.toggle("lms100-co2-release-active", ["discharge", "complete"].includes(lms100Co2Stage));
 }
 
 function updateLms100Co2Display() {

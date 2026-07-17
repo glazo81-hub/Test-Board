@@ -4,6 +4,10 @@ Todos los cambios relevantes del proyecto deben registrarse aquí.
 
 ## 2026-07-17 — LMS100 CO2 skid/header según drawing
 
+- Se refinó la representación LMS100 del CO2: se reemplazó el loop perimetral por una sola línea superior con ramas verticales a cuatro boquillas.
+- Se separó visualmente el CO2 skid del enclosure y se ubicaron block valve/pressure switches fuera del enclosure sobre la línea entre skid y header.
+- Se agregó una clase visual LMS100 persistente para que la descarga mantenga una animación progresiva aunque el estado pase de `DISCHARGING` a `DISCHARGED`.
+- Se suavizó el vaciado simultáneo de las 14 botellas y el mist CO2 LMS100 para que avance desde las boquillas sin cubrir la turbina instantáneamente.
 - Se completó la representación LMS100 del sistema CO2 con conexión visual `botellas -> manifold -> SOV -> block valve -> header -> cuatro boquillas`.
 - Se reemplazó la distribución LMS100 de dos boquillas por cuatro boquillas conectadas al header del enclosure, dos superiores y dos inferiores.
 - Se agregaron al skid/header LMS100 los dispositivos seleccionables `SOV-3059`, `SOV-3060`, `SOV-3061`, `SOV-3062`, `ZSC-3064`, `PSHH-3048`, `PSH-3057` y `HS-3063`, usando tags del drawing.
