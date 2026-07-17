@@ -1755,6 +1755,11 @@ h1 {
   pointer-events: auto;
 }
 
+#lm6000-allestec-view .allestec-device-layer .device-badge,
+#lm6000-allestec-view .co2-device-layer .device-badge {
+  pointer-events: bounding-box;
+}
+
 .allestec-device-layer .device-badge[data-device="LM6-AE-3029"],
 .allestec-device-layer .device-badge[data-device="LM6-AE-3030"] {
   pointer-events: all;

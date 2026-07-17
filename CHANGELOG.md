@@ -2,6 +2,15 @@
 
 Todos los cambios relevantes del proyecto deben registrarse aquí.
 
+## 2026-07-17 — Corrección funcional LM6000 Allestec
+
+- Se corrigió la creación de devices scoped de LM6000 Allestec para reutilizar las definiciones reales Allestec ya existentes, evitando que aparecieran como `Project Device` genérico.
+- Se restauró el funcionamiento de doble click/acciones para manual release, thermal, flame y gas en LM6000 Allestec.
+- Se limitó a LM6000 Allestec una mejora de `pointer-events` para que los badges SVG respondan al click en todo su bounding box.
+- Se sincronizaron las alarmas de gas virtuales Allestec con los outputs `OUT-LOW/HIGH-GAS-*`, permitiendo que R3-R6 indiquen Low/High Gas Turbine/Generator.
+- Se verificó en navegador local: gas Low sin CO2 timer, manual release con timer CO2, thermal con timer CO2, flame 1oo3 sin timer y flame 2oo3 con timer.
+- Se ejecutó `node outputs\hmi_visual_prototype\tools\validate-architecture.js`; no se probó hardware físico.
+
 ## 2026-07-17 — Restauración aislada de sensores LM6000 y alineación LMS100
 
 - Se restauraron `AE-6304D` y `AE-6304E` en LM6000 Allestec y LM6000 EQP a partir de respaldos históricos locales.

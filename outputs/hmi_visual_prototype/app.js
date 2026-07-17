@@ -609,6 +609,9 @@ function ensureProjectDevice(rawTag, projectName = selectedProject) {
   if (devices[scopedKey]) return scopedKey;
   const definitionName = getProjectDefinitionName(projectName);
   let source = projectDeviceDefinitions[definitionName]?.[rawTag];
+  if (!source && definitionName === "LM6000 ALLESTEC") {
+    source = fallbackDevices[rawTag];
+  }
   if (!source && definitionName === "TM2500 XPRESS") {
     source = devices[rawTag] || fallbackDevices[rawTag];
   }
@@ -1943,6 +1946,7 @@ function setGasPercent(deviceId, percent) {
       addEvent(deviceId, `${getDeviceDisplayTag(deviceId)} gas level returned to Normal (${value}).`);
       if (shouldEvaluateS3Logic(deviceId)) applyS3Logic(deviceId);
     }
+    if (isAllestecProject()) syncAllestecGasOutputAlarms();
     renderAll();
     return;
   }
@@ -2084,6 +2088,7 @@ function setDeviceState(deviceId, status, value) {
     const isTurbineFlameVote = allestecTurbineFlameTags.includes(rawTag);
 
     if (isGasOnly) {
+      syncAllestecGasOutputAlarms();
       setAllestecNotificationOutputs(true, hornsSilenced);
       renderAll();
       return;
@@ -2139,6 +2144,7 @@ function resetDevice(deviceId) {
   device.status = "Normal";
   device.value = type.includes("gas") ? "0% LEL" : type.includes("controller") ? "Online" : "Ready";
   addEvent(deviceId, `${getDeviceDisplayTag(deviceId)} reset to Normal.`);
+  if (isAllestecProject() && type.includes("gas")) syncAllestecGasOutputAlarms();
   if (shouldEvaluateS3Logic(deviceId)) applyS3Logic(deviceId);
   renderAll();
 }
@@ -2565,6 +2571,19 @@ function setAllestecHornOutputs(active) {
   allestecHornTags.forEach((tag) => setDeviceOutput(tag, active ? "Output Active" : "Normal", active ? "On" : "Ready"));
   if (active) startHornSound();
   else stopHornSound();
+}
+
+function syncAllestecGasOutputAlarms() {
+  const hasStatus = (tags, status) => tags.some((tag) => devices[resolveDeviceId(tag)]?.status === status);
+  const turbineLow = hasStatus(allestecTurbineGasTags, "Low Gas");
+  const turbineHigh = hasStatus(allestecTurbineGasTags, "High Gas");
+  const generatorLow = hasStatus(allestecGeneratorGasTags, "Low Gas");
+  const generatorHigh = hasStatus(allestecGeneratorGasTags, "High Gas");
+
+  setDeviceOutput(allestecGasOutputAlarmTags.turbineLow, turbineLow ? "Low Gas" : "Normal", turbineLow ? "Low Gas Turbine" : "Ready");
+  setDeviceOutput(allestecGasOutputAlarmTags.turbineHigh, turbineHigh ? "High Gas" : "Normal", turbineHigh ? "High Gas Turbine" : "Ready");
+  setDeviceOutput(allestecGasOutputAlarmTags.generatorLow, generatorLow ? "Low Gas" : "Normal", generatorLow ? "Low Gas Generator" : "Ready");
+  setDeviceOutput(allestecGasOutputAlarmTags.generatorHigh, generatorHigh ? "High Gas" : "Normal", generatorHigh ? "High Gas Generator" : "Ready");
 }
 
 function setAllestecGasGroupState(group, level, active) {

@@ -8,9 +8,13 @@ Actualización 2026-07-17:
 - Se restauraron los sensores de gas `AE-6304D` y `AE-6304E` en LM6000 Allestec y LM6000 EQP usando implementación histórica encontrada en respaldos locales del repo GitHub del 2026-07-13.
 - En Allestec, el mapa de 4-20 mA vuelve a asignar AO1-AO8 como `AE-6304A`, `AE-6304B`, `AE-6304C`, `AE-6304D`, `AE-6304E`, `AE-6313`, `AE-3029`, `AE-3030`.
 - En LMS100 PA, los botones `ACK`, `SILENCE`, `RESET` se alinearon verticalmente con el display de timer sin cambiar IDs ni listeners.
+- Se corrigió la lógica de LM6000 Allestec para que los devices scoped usen sus definiciones reales Allestec, no el fallback genérico `Project Device`; esto restaura funciones, doble click y acciones de gas/fire/manual/thermal.
+- En LM6000 Allestec, los badges SVG ahora aceptan click en todo su bounding box dentro de la vista Allestec, evitando que algunos tags de gas no respondan si el click cae entre texto e icono.
+- En LM6000 Allestec virtual, las alarmas de gas sincronizan los outputs `OUT-LOW/HIGH-GAS-*` para que R3-R6 reflejen Low/High Gas Turbine/Generator y vuelvan a normal con reset/normalización del gas.
 - Se agregó validación estática para evitar que `AE-6304D` y `AE-6304E` desaparezcan de LM6000 Allestec o LM6000 EQP.
 - Validado con `node --check outputs\hmi_visual_prototype\app.js` y `node outputs\hmi_visual_prototype\tools\validate-architecture.js`.
-- No se verificó con navegador ni hardware físico en esta actualización.
+- Se verificó LM6000 Allestec en navegador local servido por `http://127.0.0.1:8899/`: `HS-6308` inicia timer CO2, `AE-6304A` activa Low Gas Turbine/R3 sin timer CO2, reset limpia R3, `TS-6303` inicia timer CO2, y la votación `BE-6300`/`BE-6302` arranca timer solo con dos flame detectors activos.
+- No se verificó con hardware físico en esta actualización.
 - Corrección visual adicional LMS100 PA: los controles `ACK`, `RESET`, `SILENCE` y el timer CO2 se agruparon en una banda específica de LMS100 para evitar recorte/compresión. Se verificó visualmente en navegador local servido por `http://127.0.0.1:8899/` a 1920×1080, 1679×1049 y 1100×720. Captura guardada en `outputs/hmi_visual_prototype/lms100-controls-final.png`.
 
 Clasificación basada en lectura completa de los archivos fuente ejecutables, validación estática de JavaScript/JSON y revisión de lanzadores. No se conectó hardware y no se modificó código funcional.
