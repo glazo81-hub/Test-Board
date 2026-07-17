@@ -4,7 +4,18 @@ Fecha de inspección inicial: 2026-07-16.
 
 Actualización 2026-07-17:
 
-- Rama de trabajo: `fix/turbine-logic-and-layout`.
+- Rama de trabajo actual: `fix/eqp-lms100-logic-co2-layout`.
+- LM6000 EQP: se separó la lógica de flame voting 2oo3 (`BE-6300`, `BE-6335`, `BE-6336`) de los flame/zonas de descarga directa (`BE-6302`, `BE-6311`).
+- LM6000 EQP: `ZS-6364` ahora responde al doble click gráfico `Toggle Block Valve` y bloquea explícitamente el arranque de CO2 si la válvula está cerrada/inhibida.
+- LMS100 PA: se separó la votación 2oo3 de turbine flame (`BE-3000`, `BE-3016`, `BE-3017`) de las zonas directas `BE-3080` y `BE-3081`.
+- LMS100 PA: la secuencia CO2 deja de usar MAIN/RESERVE; después del retardo de 30 segundos energiza `SOV-3059`, `SOV-3060`, `SOV-3061` y `SOV-3062` juntos.
+- LMS100 PA: se agregó skid visual de CO2 con 14 botellas (7+7 visuales), tubería y dos boquillas; el display ahora indica `CO2 bank`, `CO2 pre-discharge`, `DISCHARGING`/`DISCHARGED` sin texto main/reserve.
+- LMS100 PA: se agregaron hitboxes SVG a los flame detectors para que el doble click gráfico active correctamente `BE-3000`, `BE-3016`, `BE-3017`, `BE-3080` y `BE-3081`.
+- Validado en navegador local servido por `http://127.0.0.1:8899/`: LM6000 EQP con 1 flame activa solo strobes y deja timer `READY`; con 2 flame activa horns/strobes y timer `00:30`; `ZS-6364` cerrado deja `co2-flow-blocked` y bloquea timer. LMS100 PA con 1 turbine flame activa solo strobes; con 2oo3 activa horns/strobes y timer; `BE-3080` activa descarga directa; tras 30 segundos los cuatro SOV LMS100 quedan activos y las 14 botellas se muestran vaciadas.
+- Se ejecutó `node --check outputs\hmi_visual_prototype\app.js` y `node outputs\hmi_visual_prototype\tools\validate-architecture.js`.
+- No se verificó con hardware físico en esta actualización.
+- Observación de prueba: el navegador/instrumentación reportó un error externo `MutationObserver.observe` sin referencia a archivos del prototipo; no existe `MutationObserver` en `outputs\hmi_visual_prototype`.
+- Rama previa usada para corrección Allestec: `fix/turbine-logic-and-layout`.
 - Se restauraron los sensores de gas `AE-6304D` y `AE-6304E` en LM6000 Allestec y LM6000 EQP usando implementación histórica encontrada en respaldos locales del repo GitHub del 2026-07-13.
 - En Allestec, el mapa de 4-20 mA vuelve a asignar AO1-AO8 como `AE-6304A`, `AE-6304B`, `AE-6304C`, `AE-6304D`, `AE-6304E`, `AE-6313`, `AE-3029`, `AE-3030`.
 - En LMS100 PA, los botones `ACK`, `SILENCE`, `RESET` se alinearon verticalmente con el display de timer sin cambiar IDs ni listeners.

@@ -700,16 +700,22 @@ const lm6000EqpHornTags = ["YSA-6306", "YSA-6346", "YSA-6347"];
 const lm6000EqpStrobeTags = ["YSL-6301", "YSL-6336", "YSL-6344", "YSL-6345"];
 const lm6000EqpTurbineGasTags = ["AE-6304A", "AE-6304B", "AE-6304C", "AE-6304D", "AE-6304E", "AE-3029", "AE-3030"];
 const lm6000EqpGeneratorGasTags = ["AE-6313"];
-const lm6000EqpFireTags = ["BE-6300", "BE-6302", "BE-6311", "BE-6335", "BE-6336"];
-const lm6000EqpReleaseSourceTags = ["TS-6303", "TS-6314", "TS-6307", "TS-6310", "HS-6308", "HS-6309", "HS-6312", ...lm6000EqpFireTags];
+const lm6000EqpTurbineFlameVoteTags = ["BE-6300", "BE-6335", "BE-6336"];
+const lm6000EqpDirectFlameReleaseTags = ["BE-6302", "BE-6311"];
+const lm6000EqpFireTags = [...lm6000EqpTurbineFlameVoteTags, ...lm6000EqpDirectFlameReleaseTags];
+const lm6000EqpDirectReleaseSourceTags = ["TS-6303", "TS-6314", "TS-6307", "TS-6310", "HS-6308", "HS-6309", "HS-6312", ...lm6000EqpDirectFlameReleaseTags];
+const lm6000EqpReleaseSourceTags = [...lm6000EqpDirectReleaseSourceTags, ...lm6000EqpTurbineFlameVoteTags];
 const lm6000EqpCo2OutputTags = ["SOV-6359", "SOV-6360", "SOV-6361", "SOV-6362", "AGENT_RELEASE", "CO2_AGENT_RELEASE"];
 const lms100HornTags = ["LMS100-YSA-3006", "LMS100-YSA-3046", "LMS100-YSA-3047"];
 const lms100StrobeTags = ["LMS100-YSL-3036", "LMS100-YSL-3041", "LMS100-YSL-3042", "LMS100-YSL-3043"];
 const lms100GasTags = ["LMS100-AE-3004", "LMS100-AE-3007", "LMS100-AE-3015", "LMS100-AE-3029", "LMS100-AE-3030", "LMS100-AE-3031"];
-const lms100FlameTags = ["LMS100-BE-3000", "LMS100-BE-3016", "LMS100-BE-3017", "LMS100-BE-3080", "LMS100-BE-3081"];
+const lms100TurbineFlameVoteTags = ["LMS100-BE-3000", "LMS100-BE-3016", "LMS100-BE-3017"];
+const lms100DirectFlameReleaseTags = ["LMS100-BE-3080", "LMS100-BE-3081"];
+const lms100FlameTags = [...lms100TurbineFlameVoteTags, ...lms100DirectFlameReleaseTags];
 const lms100ThermalTags = ["LMS100-TS-3003", "LMS100-TS-3014", "LMS100-TS-3053", "LMS100-TS-3054", "LMS100-TS-3055", "LMS100-TS-3056", "LMS100-TS-3066", "LMS100-TS-3067", "LMS100-TS-3068"];
 const lms100ManualReleaseTags = ["LMS100-HS-3070", "LMS100-HS-3071", "LMS100-HS-3072", "LMS100-HS-3073", "LMS100-HS-3074", "LMS100-HS-3075", "LMS100-HS-3076", "LMS100-HS-3077"];
-const lms100ReleaseSourceTags = [...lms100ManualReleaseTags, ...lms100ThermalTags, ...lms100FlameTags];
+const lms100DirectReleaseSourceTags = [...lms100ManualReleaseTags, ...lms100ThermalTags, ...lms100DirectFlameReleaseTags];
+const lms100ReleaseSourceTags = [...lms100DirectReleaseSourceTags, ...lms100TurbineFlameVoteTags];
 const lms100Co2OutputTags = ["LMS100-SOV-3059", "LMS100-SOV-3060", "LMS100-SOV-3061", "LMS100-SOV-3062", "LMS100-PSH-3048", "LMS100-PSHH-3050"];
 const manualReleaseTags = ["HS-3092", "HS-3093"];
 const thermalReleaseTags = ["TS-3003", "TS-3014"];
@@ -1458,13 +1464,17 @@ function updateLm6000EqpCo2Display() {
 function renderLm6000EqpCo2VisualState() {
   const view = document.getElementById("lm6000-view");
   if (!view) return;
-  const blockClosed = ["Inhibit", "Trouble", "Fault", "Offline"].includes(devices[resolveDeviceId("ZS-6364")]?.status);
+  const blockClosed = isLm6000EqpBlockValveClosed();
   view.classList.toggle("co2-flow-blocked", blockClosed);
   view.classList.toggle("co2-pre-discharge", lm6000EqpCo2Stage === "main-delay");
   view.classList.toggle("co2-main-discharging", lm6000EqpCo2Stage === "main");
   view.classList.toggle("co2-main-empty", lm6000EqpCo2Stage === "reserve" || lm6000EqpCo2Stage === "complete");
   view.classList.toggle("co2-reserve-discharging", lm6000EqpCo2Stage === "reserve");
   view.classList.toggle("co2-reserve-empty", lm6000EqpCo2Stage === "complete");
+}
+
+function isLm6000EqpBlockValveClosed() {
+  return ["Inhibit", "Trouble", "Fault", "Offline"].includes(devices[resolveDeviceId("ZS-6364")]?.status);
 }
 
 function resetLm6000EqpCo2(sourceTag = "EQP-FPP") {
@@ -1479,6 +1489,12 @@ function resetLm6000EqpCo2(sourceTag = "EQP-FPP") {
 
 function startLm6000EqpCo2(sourceTag = selectedDeviceId) {
   if (lm6000EqpCo2Stage !== "idle") return;
+  if (isLm6000EqpBlockValveClosed()) {
+    addEvent(sourceTag, "LM6000 EQP CO2 discharge blocked by closed block valve ZS-6364.");
+    updateLm6000EqpCo2Display();
+    renderAll();
+    return;
+  }
   lm6000EqpCo2Stage = "main-delay";
   lm6000EqpCo2CountdownSeconds = 30;
   setDeviceOutput("AGENT_RELEASE", "Alarm Active", "Main pre-discharge 00:30");
@@ -1535,9 +1551,18 @@ function setLms100NotificationOutputs(active, silenceHorns = false) {
   else stopHornSound();
 }
 
+function setLms100StrobeOutputs(active) {
+  lms100StrobeTags.forEach((tag) => setDeviceOutput(tag, active ? "Output Active" : "Normal", active ? "Flashing" : "Ready"));
+}
+
 function setLms100Co2SolenoidState(bank, active) {
-  const tags = bank === "main" ? ["LMS100-SOV-3059", "LMS100-SOV-3060"] : ["LMS100-SOV-3061", "LMS100-SOV-3062"];
-  tags.forEach((tag) => setDeviceOutput(tag, active ? "Alarm Active" : "Normal", active ? `${bank.toUpperCase()} CO2 solenoid energized` : "Ready"));
+  const tags = bank === "all"
+    ? ["LMS100-SOV-3059", "LMS100-SOV-3060", "LMS100-SOV-3061", "LMS100-SOV-3062"]
+    : bank === "main"
+      ? ["LMS100-SOV-3059", "LMS100-SOV-3060"]
+      : ["LMS100-SOV-3061", "LMS100-SOV-3062"];
+  const label = bank === "all" ? "CO2" : bank.toUpperCase();
+  tags.forEach((tag) => setDeviceOutput(tag, active ? "Alarm Active" : "Normal", active ? `${label} solenoid energized` : "Ready"));
 }
 
 function renderLms100Co2VisualState() {
@@ -1546,9 +1571,9 @@ function renderLms100Co2VisualState() {
   const blockClosed = isLms100BlockValveClosed();
   view.classList.toggle("co2-flow-blocked", blockClosed);
   view.classList.toggle("co2-pre-discharge", lms100Co2Stage === "main-delay");
-  view.classList.toggle("co2-main-discharging", lms100Co2Stage === "main");
-  view.classList.toggle("co2-main-empty", lms100Co2Stage === "reserve" || lms100Co2Stage === "complete");
-  view.classList.toggle("co2-reserve-discharging", lms100Co2Stage === "reserve");
+  view.classList.toggle("co2-main-discharging", lms100Co2Stage === "discharge");
+  view.classList.toggle("co2-main-empty", lms100Co2Stage === "complete");
+  view.classList.toggle("co2-reserve-discharging", lms100Co2Stage === "discharge");
   view.classList.toggle("co2-reserve-empty", lms100Co2Stage === "complete");
 }
 
@@ -1557,7 +1582,7 @@ function updateLms100Co2Display() {
   const value = document.getElementById("lms100-co2-countdown");
   const label = document.getElementById("lms100-co2-countdown-label");
   if (!box || !value || !label) return;
-  box.classList.toggle("countdown-active", ["main-delay", "main", "reserve"].includes(lms100Co2Stage));
+  box.classList.toggle("countdown-active", ["main-delay", "discharge"].includes(lms100Co2Stage));
   box.classList.toggle("countdown-released", lms100Co2Stage === "complete");
   box.classList.toggle("countdown-blocked", isLms100BlockValveClosed());
 
@@ -1566,23 +1591,16 @@ function updateLms100Co2Display() {
     label.textContent = "Block valve closed";
   } else if (lms100Co2Stage === "main-delay") {
     value.textContent = `00:${String(lms100Co2CountdownSeconds || 0).padStart(2, "0")}`;
-    label.textContent = "MAIN pre-discharge";
-  } else if (lms100Co2Stage === "main") {
-    const minutes = Math.floor((lms100Co2CountdownSeconds || 0) / 60);
-    const seconds = (lms100Co2CountdownSeconds || 0) % 60;
-    value.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-    label.textContent = "MAIN discharging";
-  } else if (lms100Co2Stage === "reserve") {
-    const minutes = Math.floor((lms100Co2CountdownSeconds || 0) / 60);
-    const seconds = (lms100Co2CountdownSeconds || 0) % 60;
-    value.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-    label.textContent = "RESERVE discharging";
+    label.textContent = "CO2 pre-discharge";
+  } else if (lms100Co2Stage === "discharge") {
+    value.textContent = "DISCHARGING";
+    label.textContent = "All bottles active";
   } else if (lms100Co2Stage === "complete") {
     value.textContent = "DISCHARGED";
     label.textContent = "CO2 complete";
   } else {
     value.textContent = "READY";
-    label.textContent = "MAIN / RESERVE";
+    label.textContent = "CO2 bank";
   }
   renderLms100Co2VisualState();
 }
@@ -1607,37 +1625,25 @@ function startLms100Co2(sourceTag = selectedDeviceId) {
   }
   lms100Co2Stage = "main-delay";
   lms100Co2CountdownSeconds = 30;
-  addEvent(sourceTag, "LMS100 CO2 MAIN 30 second pre-discharge delay started.");
+  addEvent(sourceTag, "LMS100 CO2 30 second pre-discharge delay started.");
   updateLms100Co2Display();
   if (lms100Co2TimerId) clearInterval(lms100Co2TimerId);
   lms100Co2TimerId = window.setInterval(() => {
     if (lms100Co2Stage === "main-delay") {
       lms100Co2CountdownSeconds = Math.max(0, lms100Co2CountdownSeconds - 1);
       if (lms100Co2CountdownSeconds <= 0) {
-        lms100Co2Stage = "main";
-        lms100Co2CountdownSeconds = 90;
-        setLms100Co2SolenoidState("main", true);
+        lms100Co2Stage = "discharge";
+        lms100Co2CountdownSeconds = null;
+        setLms100Co2SolenoidState("all", true);
         setDeviceOutput("LMS100-PSH-3048", "Alarm Active", "CO2 header pressure active");
         setDeviceOutput("LMS100-PSHH-3050", "Alarm Active", "CO2 discharge pressure confirmed");
-        addEvent("LMS100-SOV-3059/SOV-3060", "LMS100 MAIN CO2 solenoids energized after 30 seconds.");
+        addEvent("LMS100-SOV-3059/3060/3061/3062", "LMS100 CO2 solenoids energized together after 30 seconds.");
       }
-    } else if (lms100Co2Stage === "main") {
-      lms100Co2CountdownSeconds = Math.max(0, lms100Co2CountdownSeconds - 1);
-      if (lms100Co2CountdownSeconds <= 0) {
-        lms100Co2Stage = "reserve";
-        lms100Co2CountdownSeconds = 90;
-        setLms100Co2SolenoidState("reserve", true);
-        addEvent("LMS100-SOV-3061/SOV-3062", "LMS100 RESERVE CO2 solenoids energized after 90 seconds.");
-      }
-    } else if (lms100Co2Stage === "reserve") {
-      lms100Co2CountdownSeconds = Math.max(0, lms100Co2CountdownSeconds - 1);
-      if (lms100Co2CountdownSeconds <= 0) {
+    } else if (lms100Co2Stage === "discharge") {
         lms100Co2Stage = "complete";
-        lms100Co2CountdownSeconds = null;
         clearInterval(lms100Co2TimerId);
         lms100Co2TimerId = null;
         addEvent("LMS100-CO2", "LMS100 CO2 release sequence complete.");
-      }
     }
     updateLms100Co2Display();
     renderAll();
@@ -1646,23 +1652,38 @@ function startLms100Co2(sourceTag = selectedDeviceId) {
 }
 
 function applyLms100Logic(sourceTag = selectedDeviceId) {
-  const releaseActive = lms100ReleaseSourceTags.some((tag) => {
+  const directReleaseActive = lms100DirectReleaseSourceTags.some((tag) => {
     const status = devices[resolveDeviceId(tag)]?.status;
     return ["Fire Alarm", "Alarm Active", "Input Active"].includes(status);
   });
+  const activeTurbineFlames = lms100TurbineFlameVoteTags.filter((tag) => {
+    const status = devices[resolveDeviceId(tag)]?.status;
+    return ["Fire Alarm", "Alarm Active", "Input Active"].includes(status);
+  });
+  const turbineFlameVotingRelease = activeTurbineFlames.length >= 2;
+  const releaseActive = directReleaseActive || turbineFlameVotingRelease;
+  const singleTurbineFlamePreAlarm = activeTurbineFlames.length === 1 && !releaseActive;
   const gasActive = lms100GasTags.some((tag) => ["Low Gas", "High Gas"].includes(devices[resolveDeviceId(tag)]?.status));
   const commonAlarm = releaseActive || gasActive;
   setLms100NotificationOutputs(commonAlarm, hornsSilenced);
+  if (singleTurbineFlamePreAlarm) setLms100StrobeOutputs(true);
   if (releaseActive) startLms100Co2(sourceTag);
   updateLms100Co2Display();
 }
 
 function applyLm6000EqpLogic(sourceTag = selectedDeviceId) {
   getCurrentProjectDeviceEntries();
-  const releaseActive = lm6000EqpReleaseSourceTags.some((tag) => {
+  const directReleaseActive = lm6000EqpDirectReleaseSourceTags.some((tag) => {
     const status = devices[resolveDeviceId(tag)]?.status;
     return ["Fire Alarm", "Alarm Active", "Input Active"].includes(status);
   });
+  const activeTurbineFlames = lm6000EqpTurbineFlameVoteTags.filter((tag) => {
+    const status = devices[resolveDeviceId(tag)]?.status;
+    return ["Fire Alarm", "Alarm Active", "Input Active"].includes(status);
+  });
+  const turbineFlameVotingRelease = activeTurbineFlames.length >= 2;
+  const releaseActive = directReleaseActive || turbineFlameVotingRelease;
+  const singleTurbineFlamePreAlarm = activeTurbineFlames.length === 1 && !releaseActive;
   const lowGasTurbine = lm6000EqpTurbineGasTags.some((tag) => devices[resolveDeviceId(tag)]?.status === "Low Gas");
   const highGasTurbine = lm6000EqpTurbineGasTags.some((tag) => devices[resolveDeviceId(tag)]?.status === "High Gas");
   const lowGasGen = lm6000EqpGeneratorGasTags.some((tag) => devices[resolveDeviceId(tag)]?.status === "Low Gas");
@@ -1670,7 +1691,7 @@ function applyLm6000EqpLogic(sourceTag = selectedDeviceId) {
   const commonAlarm = releaseActive || lowGasTurbine || highGasTurbine || lowGasGen || highGasGen;
 
   lm6000EqpHornTags.forEach((tag) => setDeviceOutput(tag, commonAlarm && !hornsSilenced ? "Output Active" : "Normal", commonAlarm && !hornsSilenced ? "Sounding" : "Ready"));
-  lm6000EqpStrobeTags.forEach((tag) => setDeviceOutput(tag, commonAlarm ? "Output Active" : "Normal", commonAlarm ? "Flashing" : "Ready"));
+  lm6000EqpStrobeTags.forEach((tag) => setDeviceOutput(tag, (commonAlarm || singleTurbineFlamePreAlarm) ? "Output Active" : "Normal", (commonAlarm || singleTurbineFlamePreAlarm) ? "Flashing" : "Ready"));
   setDeviceOutput("GENERAL_ALARM", commonAlarm ? "Alarm Active" : "Normal", commonAlarm ? "Any fire/gas alarm" : "Ready");
   setDeviceOutput("FIRE_GAS_SHOUTDOWN", commonAlarm ? "Output Active" : "Normal", commonAlarm ? "Fire/Gas monitor shutdown" : "Ready");
   setDeviceOutput("ALARM_LEL_TURBINE", lowGasTurbine ? "Alarm Active" : "Normal", lowGasTurbine ? "Low gas turbine" : "Ready");
@@ -2954,7 +2975,7 @@ function applyFunction(action) {
     return;
   }
 
-  if (isLm6000EqpProject() && rawTag === "ZS-6364" && (action === "Input Active" || action === "Inhibit")) {
+  if (isLm6000EqpProject() && rawTag === "ZS-6364" && (action === "Toggle Block Valve" || action === "Input Active" || action === "Inhibit")) {
     const closed = ["Inhibit", "Trouble", "Fault", "Offline"].includes(device.status);
     setDeviceState(selectedDeviceId, closed ? "Normal" : "Inhibit", closed ? "Open / Release Enabled" : "Closed / CO2 Release Blocked");
     return;

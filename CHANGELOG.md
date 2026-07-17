@@ -2,6 +2,18 @@
 
 Todos los cambios relevantes del proyecto deben registrarse aquí.
 
+## 2026-07-17 — LM6000 EQP voting/block valve y LMS100 CO2
+
+- Se separó LM6000 EQP en flame voting 2oo3 y flame/zonas de release directo, evitando que todos los flame disparen CO2 como una sola lista.
+- Se restauró el funcionamiento de `BE-6335` y `BE-6336` dentro del grupo de votación LM6000 EQP y se verificó que 1 flame active solo strobes, mientras 2 flame activan horns/strobes y timer CO2.
+- Se corrigió `ZS-6364` en LM6000 EQP para aceptar el doble click gráfico `Toggle Block Valve` y bloquear la secuencia CO2 cuando está cerrado/inhibido.
+- Se separó LMS100 PA en flame voting 2oo3 (`BE-3000`, `BE-3016`, `BE-3017`) y zonas directas (`BE-3080`, `BE-3081`).
+- Se cambió LMS100 PA a descarga CO2 única: tras 30 segundos se energizan juntos `SOV-3059`, `SOV-3060`, `SOV-3061` y `SOV-3062`, sin lógica ni display MAIN/RESERVE.
+- Se agregó el skid visual LMS100 PA con 14 botellas, tubería y boquillas, usando clases `lms100-*` aisladas.
+- Se agregaron hitboxes SVG a los flame detectors LMS100 para que el doble click gráfico active el dispositivo.
+- Se verificó en navegador local: LM6000 EQP 1oo3/2oo3, bloqueo por `ZS-6364`, LMS100 PA 1oo3/2oo3, `BE-3080` directo y descarga conjunta de cuatro SOV después de 30 segundos.
+- Se ejecutaron `node --check outputs\hmi_visual_prototype\app.js` y `node outputs\hmi_visual_prototype\tools\validate-architecture.js`; no se probó hardware físico.
+
 ## 2026-07-17 — Corrección funcional LM6000 Allestec
 
 - Se corrigió la creación de devices scoped de LM6000 Allestec para reutilizar las definiciones reales Allestec ya existentes, evitando que aparecieran como `Project Device` genérico.
