@@ -5,6 +5,11 @@ Fecha de inspección inicial: 2026-07-16.
 Actualización 2026-07-17:
 
 - Rama de trabajo actual: `fix/eqp-lms100-logic-co2-layout`.
+- LMS100 PA: se completó el sistema visual CO2 del skid/header según el drawing `LMS100.pdf` páginas 1, 10 y 15: 14 botellas, manifold común, cuatro SOV, block valve `ZSC-3064`, pressure switches `PSHH-3048`/`PSH-3057`, purge acknowledge `HS-3063`, header perimetral y cuatro boquillas conectadas.
+- LMS100 PA: se corrigieron los tags CO2 que no coincidían con el drawing (`ZS-3064`, `PSH-3048`, `PSHH-3050`) a `ZSC-3064`, `PSHH-3048` y `PSH-3057`.
+- LMS100 PA: se conserva la lógica de descarga única; `SOV-3059`, `SOV-3060`, `SOV-3061` y `SOV-3062` se activan juntos después del timer de 30 segundos y la interfaz no muestra MAIN/RESERVE para esa representación.
+- Validación de esta corrección: `node --check outputs\hmi_visual_prototype\app.js`, `node outputs\hmi_visual_prototype\tools\validate-architecture.js` y revisión estructural de HTML/JS confirmando 4 nozzles, tags nuevos presentes y tags LMS100 antiguos ausentes.
+- Limitación de esta corrección: se intentó generar captura con Chrome headless, pero Chrome falló/agotó tiempo por GPU/sandbox en esta sesión; queda pendiente revisión visual manual en navegador.
 - LM6000 EQP: se separó la lógica de flame voting 2oo3 (`BE-6300`, `BE-6335`, `BE-6336`) de los flame/zonas de descarga directa (`BE-6302`, `BE-6311`).
 - LM6000 EQP: `ZS-6364` ahora responde al doble click gráfico `Toggle Block Valve` y bloquea explícitamente el arranque de CO2 si la válvula está cerrada/inhibida.
 - LMS100 PA: se separó la votación 2oo3 de turbine flame (`BE-3000`, `BE-3016`, `BE-3017`) de las zonas directas `BE-3080` y `BE-3081`.

@@ -424,7 +424,7 @@ const projectScopedTags = {
     "LMS100-YSA-3006", "LMS100-YSA-3046", "LMS100-YSA-3047",
     "LMS100-YSL-3036", "LMS100-YSL-3041", "LMS100-YSL-3042", "LMS100-YSL-3043",
     "LMS100-SOV-3059", "LMS100-SOV-3060", "LMS100-SOV-3061", "LMS100-SOV-3062",
-    "LMS100-ZS-3064", "LMS100-PSH-3048", "LMS100-PSHH-3050",
+    "LMS100-ZSC-3064", "LMS100-PSHH-3048", "LMS100-PSH-3057",
   ]),
 };
 
@@ -467,13 +467,13 @@ const projectDeviceDefinitions = {
     "LMS100-YSL-3041": { type: "Strobe Light", status: "Normal", value: "Ready", address: "Drawing tag YSL-3041", area: "Turbine Enclosure", mode: "Virtual" },
     "LMS100-YSL-3042": { type: "Strobe Light", status: "Normal", value: "Ready", address: "Drawing tag YSL-3042", area: "Turbine Enclosure", mode: "Virtual" },
     "LMS100-YSL-3043": { type: "Strobe Light", status: "Normal", value: "Ready", address: "Drawing tag YSL-3043", area: "Turbine Enclosure", mode: "Virtual" },
-    "LMS100-SOV-3059": { type: "CO2 Solenoid Valve", status: "Normal", value: "Ready", address: "Main release SOV-3059", area: "CO2 Skid", mode: "Virtual" },
-    "LMS100-SOV-3060": { type: "CO2 Solenoid Valve", status: "Normal", value: "Ready", address: "Main release SOV-3060", area: "CO2 Skid", mode: "Virtual" },
-    "LMS100-SOV-3061": { type: "CO2 Solenoid Valve", status: "Normal", value: "Ready", address: "Reserve release SOV-3061", area: "CO2 Skid", mode: "Virtual" },
-    "LMS100-SOV-3062": { type: "CO2 Solenoid Valve", status: "Normal", value: "Ready", address: "Reserve release SOV-3062", area: "CO2 Skid", mode: "Virtual" },
-    "LMS100-ZS-3064": { type: "CO2 Block Valve Position Switch", status: "Normal", value: "Open", address: "Drawing tag ZS-3064", area: "CO2 Skid", mode: "Virtual" },
-    "LMS100-PSH-3048": { type: "CO2 Pressure Switch", status: "Normal", value: "Normal", address: "Drawing tag PSH-3048", area: "CO2 Skid", mode: "Virtual" },
-    "LMS100-PSHH-3050": { type: "CO2 Pressure Switch", status: "Normal", value: "Normal", address: "Drawing tag PSHH-3050", area: "CO2 Skid", mode: "Virtual" },
+    "LMS100-SOV-3059": { type: "CO2 Solenoid Valve", status: "Normal", value: "Ready", address: "DCIO-3 CH1 / JB20-1 / SOV-3059", area: "CO2 Skid", mode: "Virtual" },
+    "LMS100-SOV-3060": { type: "CO2 Solenoid Valve", status: "Normal", value: "Ready", address: "DCIO-3 CH2 / JB20-2 / SOV-3060", area: "CO2 Skid", mode: "Virtual" },
+    "LMS100-SOV-3061": { type: "CO2 Solenoid Valve", status: "Normal", value: "Ready", address: "DCIO-3 CH3 / JB20-3 / SOV-3061", area: "CO2 Skid", mode: "Virtual" },
+    "LMS100-SOV-3062": { type: "CO2 Solenoid Valve", status: "Normal", value: "Ready", address: "DCIO-3 CH4 / JB20-4 / SOV-3062", area: "CO2 Skid", mode: "Virtual" },
+    "LMS100-ZSC-3064": { type: "CO2 Block Valve Position Switch", status: "Normal", value: "Open / Release Enabled", address: "DCIO-3 CH7 / JB20-7 / ZSC-3064", area: "CO2 Skid", mode: "Virtual" },
+    "LMS100-PSHH-3048": { type: "CO2 Pressure Switch High-High", status: "Normal", value: "Normal", address: "DCIO-3 CH5 / JB20-5 / PSHH-3048", area: "CO2 Skid", mode: "Virtual" },
+    "LMS100-PSH-3057": { type: "CO2 Pressure Switch High", status: "Normal", value: "Normal", address: "DCIO-3 CH8 / JB20-8 / PSH-3057", area: "CO2 Skid", mode: "Virtual" },
   },
   "LM6000 EQP": {
     "EQP-FPP": { type: "Eagle Quantum Premier Controller", status: "Normal", value: "Online", address: "S3: SHELL_LM6000_1457 / FPP", area: "Fire Panel", mode: "Virtual" },
@@ -643,6 +643,14 @@ const deviceFunctions = {
   "SOV-6360": ["Output On", "Output Off", "Reset"],
   "SOV-6361": ["Output On", "Output Off", "Reset"],
   "SOV-6362": ["Output On", "Output Off", "Reset"],
+  "LMS100-SOV-3059": ["Output On", "Output Off", "Reset"],
+  "LMS100-SOV-3060": ["Output On", "Output Off", "Reset"],
+  "LMS100-SOV-3061": ["Output On", "Output Off", "Reset"],
+  "LMS100-SOV-3062": ["Output On", "Output Off", "Reset"],
+  "LMS100-ZSC-3064": ["Normal", "Toggle Block Valve", "Inhibit", "Fault", "Offline"],
+  "LMS100-PSHH-3048": ["Normal", "Input Active", "Fault", "Offline"],
+  "LMS100-PSH-3057": ["Normal", "Input Active", "Fault", "Offline"],
+  "LMS100-HS-3063": ["Reset", "Input Active", "Fault"],
   "ZS-6364": ["Normal", "Inhibit", "Fault", "Offline"],
   "PSH-6348A": ["Normal", "Input Active", "Fault", "Offline"],
   "PSHH-6348B": ["Normal", "Input Active", "Fault", "Offline"],
@@ -675,6 +683,14 @@ const graphicInputActions = {
   "SOV-6360": "Output On",
   "SOV-6361": "Output On",
   "SOV-6362": "Output On",
+  "LMS100-SOV-3059": "Output On",
+  "LMS100-SOV-3060": "Output On",
+  "LMS100-SOV-3061": "Output On",
+  "LMS100-SOV-3062": "Output On",
+  "LMS100-ZSC-3064": "Toggle Block Valve",
+  "LMS100-PSHH-3048": "Input Active",
+  "LMS100-PSH-3057": "Input Active",
+  "LMS100-HS-3063": "Input Active",
 };
 
 const graphicDeviceGroups = {
@@ -716,7 +732,7 @@ const lms100ThermalTags = ["LMS100-TS-3003", "LMS100-TS-3014", "LMS100-TS-3053",
 const lms100ManualReleaseTags = ["LMS100-HS-3070", "LMS100-HS-3071", "LMS100-HS-3072", "LMS100-HS-3073", "LMS100-HS-3074", "LMS100-HS-3075", "LMS100-HS-3076", "LMS100-HS-3077"];
 const lms100DirectReleaseSourceTags = [...lms100ManualReleaseTags, ...lms100ThermalTags, ...lms100DirectFlameReleaseTags];
 const lms100ReleaseSourceTags = [...lms100DirectReleaseSourceTags, ...lms100TurbineFlameVoteTags];
-const lms100Co2OutputTags = ["LMS100-SOV-3059", "LMS100-SOV-3060", "LMS100-SOV-3061", "LMS100-SOV-3062", "LMS100-PSH-3048", "LMS100-PSHH-3050"];
+const lms100Co2OutputTags = ["LMS100-SOV-3059", "LMS100-SOV-3060", "LMS100-SOV-3061", "LMS100-SOV-3062", "LMS100-PSHH-3048", "LMS100-PSH-3057"];
 const manualReleaseTags = ["HS-3092", "HS-3093"];
 const thermalReleaseTags = ["TS-3003", "TS-3014"];
 const enclosureGasTags = ["AE-3004A", "AE-3004B", "AE-3004C"];
@@ -1541,7 +1557,7 @@ function startLm6000EqpCo2(sourceTag = selectedDeviceId) {
 }
 
 function isLms100BlockValveClosed() {
-  return ["Inhibit", "Trouble", "Fault", "Offline"].includes(devices[resolveDeviceId("LMS100-ZS-3064")]?.status);
+  return ["Inhibit", "Trouble", "Fault", "Offline"].includes(devices[resolveDeviceId("LMS100-ZSC-3064")]?.status);
 }
 
 function setLms100NotificationOutputs(active, silenceHorns = false) {
@@ -1635,8 +1651,8 @@ function startLms100Co2(sourceTag = selectedDeviceId) {
         lms100Co2Stage = "discharge";
         lms100Co2CountdownSeconds = null;
         setLms100Co2SolenoidState("all", true);
-        setDeviceOutput("LMS100-PSH-3048", "Alarm Active", "CO2 header pressure active");
-        setDeviceOutput("LMS100-PSHH-3050", "Alarm Active", "CO2 discharge pressure confirmed");
+        setDeviceOutput("LMS100-PSHH-3048", "Alarm Active", "CO2 discharge pressure confirmed");
+        setDeviceOutput("LMS100-PSH-3057", "Alarm Active", "CO2 high pressure alarm active");
         addEvent("LMS100-SOV-3059/3060/3061/3062", "LMS100 CO2 solenoids energized together after 30 seconds.");
       }
     } else if (lms100Co2Stage === "discharge") {
@@ -2981,7 +2997,7 @@ function applyFunction(action) {
     return;
   }
 
-  if (isLms100Project() && rawTag === "LMS100-ZS-3064" && (action === "Input Active" || action === "Inhibit")) {
+  if (isLms100Project() && rawTag === "LMS100-ZSC-3064" && (action === "Toggle Block Valve" || action === "Input Active" || action === "Inhibit")) {
     const closed = ["Inhibit", "Trouble", "Fault", "Offline"].includes(device.status);
     setDeviceState(selectedDeviceId, closed ? "Normal" : "Inhibit", closed ? "Open / Release Enabled" : "Closed / CO2 Release Blocked");
     return;

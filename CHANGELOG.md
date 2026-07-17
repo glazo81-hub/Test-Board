@@ -2,6 +2,15 @@
 
 Todos los cambios relevantes del proyecto deben registrarse aquí.
 
+## 2026-07-17 — LMS100 CO2 skid/header según drawing
+
+- Se completó la representación LMS100 del sistema CO2 con conexión visual `botellas -> manifold -> SOV -> block valve -> header -> cuatro boquillas`.
+- Se reemplazó la distribución LMS100 de dos boquillas por cuatro boquillas conectadas al header del enclosure, dos superiores y dos inferiores.
+- Se agregaron al skid/header LMS100 los dispositivos seleccionables `SOV-3059`, `SOV-3060`, `SOV-3061`, `SOV-3062`, `ZSC-3064`, `PSHH-3048`, `PSH-3057` y `HS-3063`, usando tags del drawing.
+- Se corrigieron los tags LMS100 de pressure/block valve que estaban como `PSH-3048`, `PSHH-3050` y `ZS-3064`; ahora coinciden con el drawing como `PSHH-3048`, `PSH-3057` y `ZSC-3064`.
+- Se mantuvo la lógica LMS100 de descarga única: los cuatro SOV se energizan juntos después del timer de 30 segundos, sin texto ni selección MAIN/RESERVE.
+- Se ejecutaron validaciones estáticas `node --check outputs\hmi_visual_prototype\app.js`, `node outputs\hmi_visual_prototype\tools\validate-architecture.js` y revisión estructural de tags/nozzles; Chrome headless no pudo generar captura por fallo/timeout del proceso en esta sesión.
+
 ## 2026-07-17 — LM6000 EQP voting/block valve y LMS100 CO2
 
 - Se separó LM6000 EQP en flame voting 2oo3 y flame/zonas de release directo, evitando que todos los flame disparen CO2 como una sola lista.

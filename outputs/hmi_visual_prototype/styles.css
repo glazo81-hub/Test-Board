@@ -2217,6 +2217,49 @@ h1 {
   stroke-linejoin: round;
 }
 
+#lms100-view.co2-pre-discharge .lms100-co2-manifold {
+  stroke: #d7e5ea;
+  filter: drop-shadow(0 0 3px rgba(224, 250, 255, 0.28));
+}
+
+#lms100-view.co2-main-discharging .lms100-co2-manifold,
+#lms100-view.co2-reserve-discharging .lms100-co2-manifold {
+  stroke: #effbff;
+  filter: drop-shadow(0 0 7px rgba(210, 248, 255, 0.78));
+}
+
+.lms100-solenoid-badge,
+.lms100-purge-badge {
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.lms100-solenoid-badge path,
+.lms100-purge-badge path {
+  fill: none;
+  stroke: #77ffa8;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lms100-solenoid-badge text,
+.lms100-purge-badge text {
+  fill: #8effb0;
+  stroke: #031006;
+  stroke-width: 3px;
+  paint-order: stroke;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.lms100-solenoid-badge.alarm-badge path,
+.lms100-solenoid-badge.active-badge path {
+  stroke: #ff3d34;
+  filter: drop-shadow(0 0 5px rgba(255, 57, 48, 0.9));
+}
+
 .lms100-co2-bottle-body {
   fill: #101a1f;
   stroke: #d7edf2;
@@ -2252,6 +2295,36 @@ h1 {
   overflow: visible;
   pointer-events: none;
   z-index: 8;
+}
+
+.lms100-co2-piping .device-badge {
+  pointer-events: all;
+}
+
+.lms100-co2-piping .co2-pipe {
+  stroke-width: 4.2;
+}
+
+.lms100-co2-piping .lms100-co2-header {
+  stroke: #b9c6cc;
+}
+
+#lms100-view.co2-flow-blocked .lms100-co2-header,
+#lms100-view.co2-flow-blocked .lms100-co2-branch {
+  stroke: #f2c44a;
+  filter: drop-shadow(0 0 5px rgba(242, 196, 74, 0.62));
+}
+
+.lms100-nozzle path:first-child {
+  fill: #dfe8ec;
+}
+
+.lms100-nozzle-top .co2-jet {
+  transform-origin: 0 22px;
+}
+
+.lms100-nozzle-bottom .co2-jet {
+  transform-origin: 0 22px;
 }
 
 .lms100-title-tools {
