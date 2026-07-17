@@ -2,6 +2,16 @@
 
 Fecha de inspección inicial: 2026-07-16.
 
+Actualización 2026-07-17:
+
+- Rama de trabajo: `fix/turbine-logic-and-layout`.
+- Se restauraron los sensores de gas `AE-6304D` y `AE-6304E` en LM6000 Allestec y LM6000 EQP usando implementación histórica encontrada en respaldos locales del repo GitHub del 2026-07-13.
+- En Allestec, el mapa de 4-20 mA vuelve a asignar AO1-AO8 como `AE-6304A`, `AE-6304B`, `AE-6304C`, `AE-6304D`, `AE-6304E`, `AE-6313`, `AE-3029`, `AE-3030`.
+- En LMS100 PA, los botones `ACK`, `SILENCE`, `RESET` se alinearon verticalmente con el display de timer sin cambiar IDs ni listeners.
+- Se agregó validación estática para evitar que `AE-6304D` y `AE-6304E` desaparezcan de LM6000 Allestec o LM6000 EQP.
+- Validado con `node --check outputs\hmi_visual_prototype\app.js` y `node outputs\hmi_visual_prototype\tools\validate-architecture.js`.
+- No se verificó con navegador ni hardware físico en esta actualización.
+
 Clasificación basada en lectura completa de los archivos fuente ejecutables, validación estática de JavaScript/JSON y revisión de lanzadores. No se conectó hardware y no se modificó código funcional.
 
 ## FUNCIONANDO

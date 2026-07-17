@@ -2,6 +2,14 @@
 
 Todos los cambios relevantes del proyecto deben registrarse aquí.
 
+## 2026-07-17 — Restauración aislada de sensores LM6000 y alineación LMS100
+
+- Se restauraron `AE-6304D` y `AE-6304E` en LM6000 Allestec y LM6000 EQP a partir de respaldos históricos locales.
+- Se reintegraron esos sensores a la lógica de gas de turbina, topology y validación de arquitectura.
+- Se corrigió el mapa Allestec de salidas analógicas AO1-AO8 para cubrir A/B/C/D/E, generador y sensores IR.
+- Se alinearon los botones `ACK`, `SILENCE`, `RESET` de LMS100 PA con el display del timer sin cambiar lógica ni eventos.
+- Se ejecutaron validaciones estáticas de JavaScript y arquitectura; no se ejecutaron pruebas con navegador ni hardware.
+
 ## 2026-07-16 — Baseline estable con Git
 
 - Se creó y verificó una copia externa completa antes de modificar los metadatos Git.
