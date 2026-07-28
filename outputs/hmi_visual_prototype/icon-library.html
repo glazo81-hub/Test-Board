@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fire & Gas SCADA Icon Library</title>
+  <link rel="stylesheet" href="icon-library.css" />
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="steelBody" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0" stop-color="#f2f6f8" />
+        <stop offset="0.28" stop-color="#9eb4c2" />
+        <stop offset="0.58" stop-color="#536b7e" />
+        <stop offset="1" stop-color="#26394b" />
+      </linearGradient>
+      <linearGradient id="steelDark" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0" stop-color="#829aab" />
+        <stop offset="0.48" stop-color="#41576c" />
+        <stop offset="1" stop-color="#172536" />
+      </linearGradient>
+      <linearGradient id="steelLight" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset="0.55" stop-color="#c1d2dc" />
+        <stop offset="1" stop-color="#718897" />
+      </linearGradient>
+      <linearGradient id="glassBlue" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0" stop-color="#e8fbff" />
+        <stop offset="0.45" stop-color="#8bbbd1" />
+        <stop offset="1" stop-color="#2d526c" />
+      </linearGradient>
+      <linearGradient id="blackDetector" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0" stop-color="#384044" />
+        <stop offset="0.34" stop-color="#171c20" />
+        <stop offset="0.72" stop-color="#0d1013" />
+        <stop offset="1" stop-color="#2a3034" />
+      </linearGradient>
+      <radialGradient id="redLens" cx="45%" cy="35%" r="62%">
+        <stop offset="0" stop-color="#ffd2cf" />
+        <stop offset="0.28" stop-color="#ff5547" />
+        <stop offset="1" stop-color="#7d0d14" />
+      </radialGradient>
+      <symbol id="icon-controller-3d" viewBox="0 0 120 120">
+        <rect class="steel-dark" x="24" y="12" width="72" height="96" rx="7" />
+        <rect class="steel-light" x="35" y="24" width="50" height="28" rx="3" />
+        <rect class="accent" x="36" y="63" width="12" height="12" rx="2" />
+        <rect class="accent" x="54" y="63" width="12" height="12" rx="2" />
+        <rect class="accent" x="72" y="63" width="12" height="12" rx="2" />
+        <path class="line-detail" d="M38 88 H82 M38 96 H72" />
+        <circle class="status-light" cx="88" cy="18" r="7" />
+      </symbol>
+      <symbol id="icon-gas-3d" viewBox="0 0 120 120">
+        <rect class="steel-dark" x="36" y="14" width="48" height="84" rx="10" />
+        <rect class="glass" x="45" y="28" width="30" height="36" rx="7" />
+        <path class="line-detail" d="M30 98 H90 M42 98 L36 110 M78 98 L84 110" />
+        <circle class="status-light" cx="60" cy="78" r="8" />
+        <path class="fine-line" d="M50 39 H70 M50 49 H70" />
+      </symbol>
+      <symbol id="icon-ir-gas-3d" viewBox="0 0 120 120">
+        <rect class="steel-dark" x="22" y="42" width="50" height="34" rx="7" />
+        <polygon class="steel" points="72,38 104,24 104,94 72,80" />
+        <circle class="glass" cx="38" cy="59" r="12" />
+        <path class="fine-line" d="M82 44 L98 36 M82 58 L98 58 M82 72 L98 80" />
+        <circle class="status-light" cx="26" cy="40" r="6" />
+      </symbol>
+      <symbol id="icon-ir-gas-inline-3d" viewBox="0 0 160 120">
+        <rect class="steel-dark" x="16" y="48" width="34" height="26" rx="5" />
+        <rect class="steel" x="50" y="38" width="58" height="46" rx="8" />
+        <polygon class="steel-dark" points="108,34 144,22 144,98 108,86" />
+        <circle class="glass" cx="68" cy="61" r="13" />
+        <circle class="steel-light" cx="88" cy="52" r="5" />
+        <circle class="steel-light" cx="96" cy="70" r="5" />
+        <path class="fine-line" d="M117 45 L137 37 M117 61 L139 61 M117 77 L137 85" />
+        <path class="line-detail" d="M22 82 H104 M34 82 V100 M88 84 V100" />
+        <circle class="status-light" cx="42" cy="42" r="6" />
+      </symbol>
+      <symbol id="icon-ir-gas-head-3d" viewBox="0 0 160 120">
+        <rect class="steel-dark" x="40" y="18" width="52" height="84" rx="10" />
+        <rect class="steel" x="52" y="30" width="28" height="40" rx="7" />
+        <circle class="glass" cx="66" cy="50" r="10" />
+        <polygon class="steel-dark" points="92,36 136,24 136,92 92,80" />
+        <rect class="steel-light" x="48" y="82" width="36" height="12" rx="3" />
+        <path class="fine-line" d="M104 44 L128 36 M104 58 L130 58 M104 72 L128 82" />
+        <path class="line-detail" d="M34 102 H98 M48 102 L42 114 M82 102 L88 114" />
+        <circle class="status-light" cx="84" cy="24" r="6" />
+      </symbol>
+      <symbol id="icon-ir-gas-openpath-3d" viewBox="0 0 160 120">
+        <rect class="steel-dark" x="18" y="42" width="42" height="36" rx="6" />
+        <polygon class="steel" points="60,38 92,50 92,70 60,82" />
+        <rect class="steel-dark" x="108" y="42" width="34" height="36" rx="6" />
+        <circle class="glass" cx="34" cy="60" r="11" />
+        <circle class="glass" cx="126" cy="60" r="10" />
+        <path class="fine-line" d="M78 60 H116" />
+        <path class="line-detail" d="M20 84 H140 M30 84 V102 M128 84 V102" />
+        <circle class="status-light" cx="56" cy="38" r="6" />
+      </symbol>
+      <symbol id="icon-ir-gas-photo-ref-3d" viewBox="0 0 260 140">
+        <ellipse cx="35" cy="72" rx="10" ry="9" fill="#eaf2f4" stroke="#7f919a" stroke-width="2" />
+        <rect x="9" y="66" width="28" height="12" rx="3" fill="#d9e4e8" stroke="#7b8d96" stroke-width="2" />
+        <path d="M36 41 H112 C119 41 124 47 124 54 V91 C124 98 119 104 112 104 H36 Z" fill="url(#blackDetector)" stroke="#101417" stroke-width="3" />
+        <path d="M43 47 H109 V58 H43 Z" fill="rgba(255,255,255,0.09)" />
+        <path d="M48 98 H108" class="fine-line" opacity="0.28" />
+        <path d="M54 42 L70 104 M84 42 L99 104" stroke="#2a3034" stroke-width="2" opacity="0.52" />
+        <rect x="72" y="55" width="28" height="17" rx="2" fill="#f4f7f8" stroke="#9fa9ad" stroke-width="1.3" />
+        <path d="M76 59 H96 M76 64 H92" stroke="#2e383d" stroke-width="1.3" />
+        <rect x="122" y="34" width="16" height="78" rx="3" fill="#748892" stroke="#34454e" stroke-width="2.2" />
+        <path class="steel" d="M136 28 H210 C224 28 236 41 236 56 V84 C236 99 224 112 210 112 H136 Z" />
+        <path class="steel-light" d="M148 36 H207 C219 36 228 46 228 58 V82 C228 94 219 104 207 104 H148 Z" opacity="0.9" />
+        <path d="M218 31 C237 36 249 50 249 70 C249 90 237 104 218 109" fill="none" stroke="#687b84" stroke-width="11" stroke-linecap="round" />
+        <path d="M225 32 C244 38 255 51 255 70 C255 89 244 102 225 108" fill="none" stroke="#d7e1e5" stroke-width="5" stroke-linecap="round" />
+        <path d="M230 43 C239 50 244 59 244 70 C244 81 239 90 230 97" fill="none" stroke="#91a0a7" stroke-width="3" stroke-linecap="round" />
+        <circle cx="178" cy="53" r="16" fill="#cad4d8" stroke="#5d707a" stroke-width="2.2" />
+        <circle cx="178" cy="53" r="8" fill="#f7fbfc" stroke="#7b8c95" stroke-width="1.6" />
+        <circle cx="178" cy="53" r="2.8" fill="#31424a" />
+        <circle cx="166" cy="43" r="2.2" fill="#43545c" />
+        <circle cx="190" cy="43" r="2.2" fill="#43545c" />
+        <circle cx="166" cy="63" r="2.2" fill="#43545c" />
+        <circle cx="190" cy="63" r="2.2" fill="#43545c" />
+        <rect x="185" y="78" width="14" height="31" rx="4" transform="rotate(22 192 93.5)" fill="#d7e2e7" stroke="#677a83" stroke-width="2" />
+        <rect x="176" y="99" width="31" height="13" rx="4" transform="rotate(22 191.5 105.5)" fill="#81939c" stroke="#394951" stroke-width="2" />
+        <circle cx="197" cy="105" r="3" fill="#dce8ec" stroke="#526670" stroke-width="1.5" />
+        <path d="M151 111 L138 130 H169 L162 111" class="steel-dark" />
+        <path d="M139 28 L134 9 H161 L158 28" class="steel-light" />
+        <rect x="162" y="78" width="25" height="21" rx="2" transform="rotate(7 174.5 88.5)" fill="#0d70aa" stroke="#08364f" stroke-width="1.4" />
+        <path d="M166 84 H183 M166 90 H179" stroke="#d8f8ff" stroke-width="1.2" opacity="0.9" />
+        <path d="M126 96 C106 121 72 120 52 100" class="line-detail" opacity="0.64" />
+        <circle class="status-light" cx="142" cy="33" r="6" />
+      </symbol>
+      <symbol id="icon-flame-3d" viewBox="0 0 120 120">
+        <rect class="steel-dark" x="26" y="30" width="62" height="54" rx="8" />
+        <polygon class="steel" points="84,35 110,24 110,90 84,80" />
+        <path class="alarm-fill" d="M55 74 C42 61 55 51 52 38 C69 49 75 61 61 76 C70 70 74 61 73 54 C88 71 75 91 58 92 C43 92 34 82 38 68 C41 76 47 79 55 74 Z" />
+        <circle class="status-light" cx="32" cy="30" r="6" />
+      </symbol>
+      <symbol id="icon-thermal-3d" viewBox="0 0 120 120">
+        <path class="steel" d="M30 65 C30 38 90 38 90 65 Z" />
+        <rect class="steel-dark" x="48" y="62" width="24" height="30" rx="5" />
+        <path class="fine-line" d="M39 61 C45 48 75 48 81 61" />
+        <circle class="status-light" cx="60" cy="76" r="6" />
+      </symbol>
+      <symbol id="icon-horn-3d" viewBox="0 0 120 120">
+        <rect class="steel-dark" x="18" y="45" width="26" height="30" rx="3" />
+        <polygon class="steel" points="44,42 104,22 104,98 44,78" />
+        <path class="fine-line" d="M56 48 L92 36 M56 60 L94 60 M56 72 L92 84" />
+        <circle class="status-light" cx="22" cy="42" r="6" />
+      </symbol>
+      <symbol id="icon-strobe-3d" viewBox="0 0 120 120">
+        <circle class="steel-dark" cx="60" cy="60" r="32" />
+        <circle cx="60" cy="60" r="21" fill="url(#redLens)" stroke="#3a1014" stroke-width="3" />
+        <path class="line-detail" d="M60 10 V24 M60 96 V110 M10 60 H24 M96 60 H110 M25 25 L35 35 M85 85 L95 95 M95 25 L85 35 M35 85 L25 95" />
+      </symbol>
+      <symbol id="icon-pull-3d" viewBox="0 0 120 120">
+        <rect class="steel-dark" x="30" y="16" width="60" height="88" rx="6" />
+        <rect class="steel-light" x="42" y="28" width="36" height="24" rx="3" />
+        <path class="alarm-fill" d="M44 62 H76 L68 92 H52 Z" />
+        <path class="fine-line" d="M48 35 H72 M50 72 H70" />
+      </symbol>
+      <symbol id="icon-key-3d" viewBox="0 0 120 120">
+        <rect class="steel-dark" x="28" y="22" width="64" height="76" rx="7" />
+        <circle class="steel-light" cx="60" cy="52" r="17" />
+        <path class="line-detail" d="M60 52 L80 36 M60 69 V88 M49 88 H71" />
+        <circle class="status-light" cx="82" cy="28" r="6" />
+      </symbol>
+      <symbol id="icon-valve-3d" viewBox="0 0 120 120">
+        <polygon class="steel" points="18,38 56,60 18,82" />
+        <polygon class="steel" points="102,38 64,60 102,82" />
+        <rect class="steel-dark" x="53" y="48" width="14" height="24" rx="3" />
+        <rect class="steel-light" x="48" y="18" width="24" height="16" rx="2" />
+        <path class="line-detail" d="M60 34 V48 M12 60 H18 M102 60 H108" />
+      </symbol>
+      <symbol id="icon-pressure-3d" viewBox="0 0 120 120">
+        <circle class="steel-light" cx="60" cy="54" r="28" />
+        <path class="line-detail" d="M43 54 H77 M60 37 V54 L72 46" />
+        <rect class="steel-dark" x="52" y="82" width="16" height="24" rx="3" />
+        <circle class="status-light" cx="84" cy="28" r="6" />
+      </symbol>
+      <symbol id="icon-co2-bottle-3d" viewBox="0 0 120 120">
+        <rect class="steel-dark" x="49" y="10" width="22" height="18" rx="4" />
+        <rect class="steel" x="36" y="26" width="48" height="82" rx="13" />
+        <rect class="glass" x="47" y="42" width="26" height="50" rx="9" />
+        <path class="fine-line" d="M43 34 H77 M44 102 H76" />
+        <circle class="status-light" cx="86" cy="22" r="6" />
+      </symbol>
+      <symbol id="icon-solenoid-3d" viewBox="0 0 120 120">
+        <rect class="steel-dark" x="28" y="32" width="64" height="48" rx="6" />
+        <rect class="steel-light" x="44" y="16" width="32" height="18" rx="3" />
+        <path class="line-detail" d="M38 48 H82 M38 58 H82 M38 68 H82" />
+        <circle class="status-light" cx="92" cy="30" r="6" />
+      </symbol>
+      <symbol id="icon-edio-3d" viewBox="0 0 120 120">
+        <rect class="steel-dark" x="18" y="18" width="84" height="84" rx="5" />
+        <rect class="steel-light" x="28" y="30" width="64" height="18" rx="2" />
+        <path class="line-detail" d="M30 62 H90 M30 74 H90 M30 86 H90" />
+        <circle class="status-light" cx="34" cy="56" r="5" />
+        <circle class="status-light" cx="50" cy="56" r="5" />
+        <circle class="status-light" cx="66" cy="56" r="5" />
+        <circle class="status-light" cx="82" cy="56" r="5" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="library-shell">
+    <header class="library-header">
+      <div>
+        <h1>Fire & Gas SCADA Icon Library</h1>
+        <p>Preview page only. Review style here before applying icons to TM2500, LM6000 or LMS100 screens.</p>
+      </div>
+      <div class="state-legend" aria-label="Status colors">
+        <span class="state-chip" style="--state: var(--green)">NORMAL</span>
+        <span class="state-chip" style="--state: var(--red)">ALARM</span>
+        <span class="state-chip" style="--state: var(--yellow)">TROUBLE</span>
+        <span class="state-chip" style="--state: var(--orange)">GAS</span>
+        <span class="state-chip" style="--state: var(--gray)">OFFLINE</span>
+      </div>
+    </header>
+
+    <section class="library-board">
+      <div class="section-title">
+        <h2>IR Gas Sensor Candidates</h2>
+        <span>First device family for approval before applying to the HMI</span>
+      </div>
+
+      <div class="featured-grid">
+        <article class="icon-card featured">
+          <div class="icon-window photo-icon-window">
+            <img class="photo-icon-raster horizontal-photo-icon" src="assets/icon-library/ir-gas-sensor-photo-icon-horizontal.png" alt="Horizontal IR gas sensor photo cutout icon" />
+          </div>
+          <h3>IR Gas Sensor Horizontal Photo Cutout</h3>
+          <p>Transparent PNG icon cropped from the side-view IR gas detector photo so it sits horizontally on SCADA graphics.</p>
+          <div class="approval-note">Real horizontal photo cutout candidate. Not applied to turbine HMI screens yet.</div>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--orange)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card featured">
+          <div class="icon-window"><svg class="scada-icon" viewBox="0 0 160 120"><use href="#icon-ir-gas-inline-3d"></use></svg></div>
+          <h3>IR Gas Sensor A</h3>
+          <p>Inline transmitter body with side optical horn. Good for enclosure gas detector tags.</p>
+          <div class="approval-note">Best candidate for AE gas points inside turbine/generator enclosure.</div>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--orange)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card featured">
+          <div class="icon-window"><svg class="scada-icon" viewBox="0 0 160 120"><use href="#icon-ir-gas-head-3d"></use></svg></div>
+          <h3>IR Gas Sensor B</h3>
+          <p>Vertical detector head with optical snout. Reads more like a mounted field device.</p>
+          <div class="approval-note">Good for close-up detail or device info windows.</div>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--orange)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card featured">
+          <div class="icon-window"><svg class="scada-icon" viewBox="0 0 160 120"><use href="#icon-ir-gas-openpath-3d"></use></svg></div>
+          <h3>IR Gas Sensor C</h3>
+          <p>Open-path/beam style sensor pair. Useful if future layouts need line-of-sight gas detection.</p>
+          <div class="approval-note">Best for future open-path gas or duct monitoring graphics.</div>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--orange)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+      </div>
+
+      <div class="section-title">
+        <h2>Photo Icon Candidates</h2>
+        <span>Transparent equipment cutouts for library review; not applied to Test Board yet</span>
+      </div>
+
+      <div class="featured-grid">
+        <article class="icon-card featured">
+          <div class="icon-window photo-icon-window">
+            <img class="photo-icon-raster" src="assets/icon-library/ud10-gas-detector-photo-icon.png" alt="UD10 gas detector transparent photo icon" />
+          </div>
+          <h3>UD10 Gas Detector</h3>
+          <p>Front-view Det-Tronics UD10 gas detector photo cutout with transparent background.</p>
+          <div class="approval-note">Library candidate only. Not applied to Dashboard or Test Board.</div>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--orange)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card featured">
+          <div class="icon-window photo-icon-window">
+            <img class="photo-icon-raster horizontal-photo-icon" src="assets/icon-library/flame-detector-left-icon.png" alt="Left-facing flame detector transparent photo icon" />
+          </div>
+          <h3>Flame Detector — Left</h3>
+          <p>Red flame detector photo cutout with the optical sensor face oriented to the left.</p>
+          <div class="approval-note">Left-facing library candidate. Not applied to Test Board.</div>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--cyan)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card featured">
+          <div class="icon-window photo-icon-window">
+            <img class="photo-icon-raster horizontal-photo-icon" src="assets/icon-library/flame-detector-right-icon.png" alt="Right-facing flame detector transparent photo icon" />
+          </div>
+          <h3>Flame Detector — Right</h3>
+          <p>Red flame detector photo cutout with the optical sensor face oriented to the right.</p>
+          <div class="approval-note">Right-facing library candidate. Not applied to Test Board.</div>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--cyan)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card featured">
+          <div class="icon-window photo-icon-window">
+            <img class="photo-icon-raster horizontal-photo-icon" src="assets/icon-library/horn-red-photo-icon.png" alt="Red horn transparent photo icon" />
+          </div>
+          <h3>Horn - Red Photo Cutout</h3>
+          <p>Red horn photo cutout with transparent background, cropped from the supplied horn reference.</p>
+          <div class="approval-note">Library candidate only. Not applied to any turbine HMI screen.</div>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--cyan)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+      </div>
+
+      <div class="section-title">
+        <h2>General Device Symbol Candidates</h2>
+        <span>Industrial semi-3D SVG style, scalable for large TV HMI displays</span>
+      </div>
+
+      <div class="icon-grid">
+        <article class="icon-card">
+          <div class="icon-window"><svg class="scada-icon"><use href="#icon-controller-3d"></use></svg></div>
+          <h3>EQP / Controller</h3>
+          <p>Panel, EQP, Allestec controller or main control cabinet.</p>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--cyan)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card">
+          <div class="icon-window"><svg class="scada-icon"><use href="#icon-gas-3d"></use></svg></div>
+          <h3>Gas Detector</h3>
+          <p>CGS or combustible gas detector with value display on tag.</p>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--orange)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card">
+          <div class="icon-window"><svg class="scada-icon"><use href="#icon-ir-gas-3d"></use></svg></div>
+          <h3>IR Gas Detector</h3>
+          <p>Open path or IR point gas detector style.</p>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--orange)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card">
+          <div class="icon-window"><svg class="scada-icon"><use href="#icon-flame-3d"></use></svg></div>
+          <h3>Flame Detector</h3>
+          <p>X3301 / UVIR style detector with alarm lens.</p>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--cyan)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card">
+          <div class="icon-window"><svg class="scada-icon"><use href="#icon-thermal-3d"></use></svg></div>
+          <h3>Thermal Detector</h3>
+          <p>Heat detector / thermal switch for release logic.</p>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--cyan)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card">
+          <div class="icon-window"><svg class="scada-icon"><use href="#icon-horn-3d"></use></svg></div>
+          <h3>Horn</h3>
+          <p>Audible notification output.</p>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--cyan)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card">
+          <div class="icon-window"><svg class="scada-icon"><use href="#icon-strobe-3d"></use></svg></div>
+          <h3>Strobe</h3>
+          <p>Visual notification output with red lens.</p>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--cyan)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card">
+          <div class="icon-window"><svg class="scada-icon"><use href="#icon-pull-3d"></use></svg></div>
+          <h3>Manual Release</h3>
+          <p>Manual pull / release station candidate.</p>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--cyan)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card">
+          <div class="icon-window"><svg class="scada-icon"><use href="#icon-key-3d"></use></svg></div>
+          <h3>Key Switch</h3>
+          <p>Horn acknowledge, purge switch or inhibit key switch.</p>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--cyan)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card">
+          <div class="icon-window"><svg class="scada-icon"><use href="#icon-valve-3d"></use></svg></div>
+          <h3>Block Valve</h3>
+          <p>CO2 block valve or inhibit valve indication.</p>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--cyan)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card">
+          <div class="icon-window"><svg class="scada-icon"><use href="#icon-pressure-3d"></use></svg></div>
+          <h3>Pressure Switch</h3>
+          <p>CO2 pressure switch / discharge confirmation.</p>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--cyan)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card">
+          <div class="icon-window"><svg class="scada-icon"><use href="#icon-co2-bottle-3d"></use></svg></div>
+          <h3>CO2 Bottle</h3>
+          <p>High pressure bottle, bank or skid cylinder.</p>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--cyan)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card">
+          <div class="icon-window"><svg class="scada-icon"><use href="#icon-solenoid-3d"></use></svg></div>
+          <h3>Solenoid Valve</h3>
+          <p>SOV output for release or pilot valve command.</p>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--cyan)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+        <article class="icon-card">
+          <div class="icon-window"><svg class="scada-icon"><use href="#icon-edio-3d"></use></svg></div>
+          <h3>EDIO Module</h3>
+          <p>Addressable I/O module or conventional interface module.</p>
+          <div class="status-row"><span class="status-swatch" style="--state: var(--green)"></span><span class="status-swatch" style="--state: var(--red)"></span><span class="status-swatch" style="--state: var(--yellow)"></span><span class="status-swatch" style="--state: var(--cyan)"></span><span class="status-swatch" style="--state: var(--gray)"></span></div>
+        </article>
+      </div>
+
+      <div class="badge-note">
+        This page is only a visual selection board. It does not change the active HMI screens. Once an icon style is approved, the selected SVG symbols can be moved into the main HMI icon sprite and wired to the existing state classes.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
