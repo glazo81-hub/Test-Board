@@ -51,6 +51,8 @@ const fallbackDevices = {
   "AE-6304A": { type: "Gas Detector 4-20mA", status: "Normal", value: "0% LEL", address: "Analog Gas Channel", area: "Turbine Enclosure", mode: "Virtual" },
   "AE-6304B": { type: "Gas Detector 4-20mA", status: "Normal", value: "0% LEL", address: "Analog Gas Channel", area: "Turbine Enclosure", mode: "Virtual" },
   "AE-6304C": { type: "Gas Detector 4-20mA", status: "Normal", value: "0% LEL", address: "Analog Gas Channel", area: "Turbine Enclosure", mode: "Virtual" },
+  "AE-6304D": { type: "Gas Detector 4-20mA", status: "Normal", value: "0% LEL", address: "Analog Gas Channel", area: "Turbine Enclosure", mode: "Virtual" },
+  "AE-6304E": { type: "Gas Detector 4-20mA", status: "Normal", value: "0% LEL", address: "Analog Gas Channel", area: "Turbine Enclosure", mode: "Virtual" },
   "LM6-AE-3029": { type: "IR Gas Detector", status: "Normal", value: "0% LEL", address: "Analog IR Gas Channel", area: "LM6000 Exhaust / IR Gas", mode: "Virtual" },
   "LM6-AE-3030": { type: "IR Gas Detector", status: "Normal", value: "0% LEL", address: "Analog IR Gas Channel", area: "LM6000 Exhaust / IR Gas", mode: "Virtual" },
   "BE-6300": { type: "X3301 Flame Detector", status: "Normal", value: "Ready", address: "3.9K EOL Flame Zone", area: "Turbine Enclosure", mode: "Virtual" },
@@ -393,7 +395,7 @@ const projectNamespaces = {
 const projectScopedTags = {
   "LM6000 ALLESTEC": new Set([
     "ALL-800",
-    "AE-6304A", "AE-6304B", "AE-6304C", "LM6-AE-3029", "LM6-AE-3030",
+    "AE-6304A", "AE-6304B", "AE-6304C", "AE-6304D", "AE-6304E", "LM6-AE-3029", "LM6-AE-3030",
     "BE-6300", "BE-6302", "BE-6335", "TS-6303", "TS-6314", "YSL-6306", "YSL-6336", "YSA-6306", "YSA-6346",
     "AE-6313", "BE-6311", "TS-6307", "TS-6310", "HS-6308", "HS-6309", "HS-6312", "YSA-6347", "YSL-6344", "YSL-6345",
     "HS-6305", "HS-6363", "SOV-6359", "SOV-6360", "SOV-6361", "SOV-6362", "ZS-6364", "PSH-6348A", "PSHH-6348B", "CO2-BLOCK", "CO2-PSH",
@@ -402,7 +404,7 @@ const projectScopedTags = {
   "LM6000 EQP": new Set([
     "EQP-FPP", "FIRE-PANEL",
     "EDIO1-JB19", "EDIO2-JB18", "EDIO3-JB20",
-    "AE-6304A", "AE-6304B", "AE-6304C", "AE-6313", "AE-3029", "AE-3030",
+    "AE-6304A", "AE-6304B", "AE-6304C", "AE-6304D", "AE-6304E", "AE-6313", "AE-3029", "AE-3030",
     "BE-6300", "BE-6302", "BE-6311", "BE-6335", "BE-6336",
     "TS-6303", "TS-6314", "TS-6307", "TS-6310",
     "HS-6305", "HS-6308", "HS-6309", "HS-6312", "HS-6363",
@@ -482,6 +484,8 @@ const projectDeviceDefinitions = {
     "AE-6304A": { type: "UD10 / Combustible Gas Detector", status: "Normal", value: "0% LEL", address: "LON Address #9", area: "Turbine Enclosure", mode: "Virtual", highAlarm: "15% LEL", highHighAlarm: "25% LEL" },
     "AE-6304B": { type: "UD10 / Combustible Gas Detector", status: "Normal", value: "0% LEL", address: "LON Address #10", area: "Turbine Enclosure", mode: "Virtual", highAlarm: "15% LEL", highHighAlarm: "25% LEL" },
     "AE-6304C": { type: "UD10 / Combustible Gas Detector", status: "Normal", value: "0% LEL", address: "LON Address #11", area: "Turbine Enclosure", mode: "Virtual", highAlarm: "15% LEL", highHighAlarm: "25% LEL" },
+    "AE-6304D": { type: "UD10 / Combustible Gas Detector", status: "Normal", value: "0% LEL", address: "LON Address #12", area: "Turbine Enclosure", mode: "Virtual", highAlarm: "15% LEL", highHighAlarm: "25% LEL" },
+    "AE-6304E": { type: "UD10 / Combustible Gas Detector", status: "Normal", value: "0% LEL", address: "LON Address #13", area: "Turbine Enclosure", mode: "Virtual", highAlarm: "15% LEL", highHighAlarm: "25% LEL" },
     "AE-6313": { type: "UD10 / Combustible Gas Detector", status: "Normal", value: "0% LEL", address: "LON Address #14", area: "Generator Enclosure", mode: "Virtual", highAlarm: "15% LEL", highHighAlarm: "25% LEL" },
     "AE-3029": { type: "IR Gas Detector", status: "Normal", value: "0% LEL", address: "LON Address #15", area: "Turbine Exhaust", mode: "Virtual", highAlarm: "5% LEL", highHighAlarm: "10% LEL" },
     "AE-3030": { type: "IR Gas Detector", status: "Normal", value: "0% LEL", address: "LON Address #16", area: "Turbine Exhaust", mode: "Virtual", highAlarm: "5% LEL", highHighAlarm: "10% LEL" },
@@ -680,7 +684,7 @@ const hornOutputTags = ["YSA-3006A", "YSA-3006B"];
 const strobeOutputTags = ["YSL-3036", "YSL-3041", "YSL-3042"];
 const allestecHornTags = ["YSA-6347", "YSA-6306", "YSA-6346"];
 const allestecStrobeTags = ["YSL-6345", "YSL-6336", "YSL-6344", "YSL-6306"];
-const allestecTurbineGasTags = ["AE-6304A", "AE-6304B", "AE-6304C", "LM6-AE-3029", "LM6-AE-3030"];
+const allestecTurbineGasTags = ["AE-6304A", "AE-6304B", "AE-6304C", "AE-6304D", "AE-6304E", "LM6-AE-3029", "LM6-AE-3030"];
 const allestecGeneratorGasTags = ["AE-6313"];
 const allestecGasOutputAlarmTags = {
   turbineHigh: "OUT-HIGH-GAS-TURBINE",
@@ -691,7 +695,7 @@ const allestecGasOutputAlarmTags = {
 const allestecTurbineFlameTags = ["BE-6300", "BE-6302", "BE-6335"];
 const lm6000EqpHornTags = ["YSA-6306", "YSA-6346", "YSA-6347"];
 const lm6000EqpStrobeTags = ["YSL-6301", "YSL-6336", "YSL-6344", "YSL-6345"];
-const lm6000EqpTurbineGasTags = ["AE-6304A", "AE-6304B", "AE-6304C", "AE-3029", "AE-3030"];
+const lm6000EqpTurbineGasTags = ["AE-6304A", "AE-6304B", "AE-6304C", "AE-6304D", "AE-6304E", "AE-3029", "AE-3030"];
 const lm6000EqpGeneratorGasTags = ["AE-6313"];
 const lm6000EqpFireTags = ["BE-6300", "BE-6302", "BE-6311", "BE-6335", "BE-6336"];
 const lm6000EqpReleaseSourceTags = ["TS-6303", "TS-6314", "TS-6307", "TS-6310", "HS-6308", "HS-6309", "HS-6312", ...lm6000EqpFireTags];
@@ -748,14 +752,14 @@ const statusClass = {
   "High Gas": "red-text",
   "Fire Alarm": "red-text",
   Fire: "red-text",
-  Trouble: "orange-text",
-  Fault: "orange-text",
-  Offline: "gray-text",
-  "LON Fault": "orange-text",
+  Trouble: "yellow-text",
+  Fault: "yellow-text",
+  Offline: "yellow-text",
+  "LON Fault": "yellow-text",
   "Output Active": "red-text",
   "Alarm Active": "red-text",
-  Supervisory: "yellow-text",
-  Inhibit: "yellow-text",
+  Supervisory: "orange-text",
+  Inhibit: "orange-text",
 };
 
 const alarmStatuses = new Set(["Low Gas", "High Gas", "Fire", "Fire Alarm", "Trouble", "Fault", "Offline", "LON Fault", "Alarm Active", "Supervisory", "Inhibit"]);
@@ -774,6 +778,7 @@ let allestecMoveMode = false;
 let activeLayoutEditProject = "";
 let allestecGraphicEditMode = false;
 let selectedEditElement = null;
+let selectedProjectLayoutElement = null;
 let dragState = null;
 let allestecDragState = null;
 let allestecGraphicDragState = null;
@@ -933,9 +938,8 @@ function nowTime() {
 
 function getSeverityClass(status) {
   if (["Low Gas", "High Gas", "Fire", "Fire Alarm", "Alarm Active", "Output Active"].includes(status)) return "red";
-  if (["Supervisory", "Inhibit"].includes(status)) return "yellow";
-  if (["Trouble", "Fault", "LON Fault"].includes(status)) return "orange";
-  if (status === "Offline") return "gray";
+  if (["Trouble", "Fault", "LON Fault", "Offline"].includes(status)) return "yellow";
+  if (["Supervisory", "Inhibit"].includes(status)) return "orange";
   return "green";
 }
 
@@ -947,9 +951,8 @@ function isVisualAlarmState(device) {
 
 function getDeviceTier(device) {
   if (isVisualAlarmState(device)) return "alarm";
-  if (["Trouble", "Fault", "LON Fault"].includes(device?.status)) return "trouble";
+  if (["Trouble", "Fault", "LON Fault", "Offline"].includes(device?.status)) return "trouble";
   if (["Supervisory", "Inhibit"].includes(device?.status)) return "supervisory";
-  if (device?.status === "Offline") return "offline";
   return "normal";
 }
 
@@ -1458,6 +1461,7 @@ function renderLm6000EqpCo2VisualState() {
   view.classList.toggle("co2-main-empty", lm6000EqpCo2Stage === "reserve" || lm6000EqpCo2Stage === "complete");
   view.classList.toggle("co2-reserve-discharging", lm6000EqpCo2Stage === "reserve");
   view.classList.toggle("co2-reserve-empty", lm6000EqpCo2Stage === "complete");
+  view.classList.toggle("lm6000-eqp-co2-release-active", ["main", "reserve", "complete"].includes(lm6000EqpCo2Stage));
 }
 
 function resetLm6000EqpCo2(sourceTag = "EQP-FPP") {
@@ -1543,6 +1547,269 @@ function renderLms100Co2VisualState() {
   view.classList.toggle("co2-main-empty", lms100Co2Stage === "reserve" || lms100Co2Stage === "complete");
   view.classList.toggle("co2-reserve-discharging", lms100Co2Stage === "reserve");
   view.classList.toggle("co2-reserve-empty", lms100Co2Stage === "complete");
+}
+
+function setupCo2SmokeCanvasEngine({ viewId, canvasId, nozzleSelector, releaseClass, containmentSelector = "" }) {
+  const view = document.getElementById(viewId);
+  const canvas = document.getElementById(canvasId);
+  if (!view || !canvas || canvas.dataset.co2CanvasReady === "true") return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  canvas.dataset.co2CanvasReady = "true";
+  const particles = [];
+  const fallbackNozzleSources = [
+    { x: 0.085, y: 0.005 },
+    { x: 0.265, y: 0.005 },
+    { x: 0.51, y: 0.005 },
+    { x: 0.92, y: 0.005 }
+  ];
+  const visualDischargeDurationMs = 28000;
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let lastTime = performance.now();
+  let spawnCarry = 0;
+  let sourceIndex = 0;
+  let hazeLevel = 0;
+  let visualDischargeUntil = 0;
+  let releaseWasActive = false;
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    width = Math.max(1, rect.width);
+    height = Math.max(1, rect.height);
+    dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function getNozzleSources() {
+    const canvasRect = canvas.getBoundingClientRect();
+    if (!canvasRect.width || !canvasRect.height) return fallbackNozzleSources;
+    const nozzles = Array.from(view.querySelectorAll(nozzleSelector));
+    const measuredSources = nozzles
+      .map((nozzle) => {
+        const rect = nozzle.getBoundingClientRect();
+        if (!rect.width || !rect.height) return null;
+        return {
+          x: clamp(((rect.left + rect.width / 2) - canvasRect.left) / canvasRect.width, 0.01, 0.99),
+          y: clamp((rect.bottom - canvasRect.top) / canvasRect.height, 0, 0.075)
+        };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.x - b.x);
+    return measuredSources.length ? measuredSources : fallbackNozzleSources;
+  }
+
+  function getContainmentRects() {
+    if (!containmentSelector) return [];
+    const canvasRect = canvas.getBoundingClientRect();
+    if (!canvasRect.width || !canvasRect.height) return [];
+    return Array.from(view.querySelectorAll(containmentSelector))
+      .map((enclosure) => {
+        const rect = enclosure.getBoundingClientRect();
+        const left = clamp(rect.left - canvasRect.left, 0, width);
+        const top = clamp(rect.top - canvasRect.top, 0, height);
+        const right = clamp(rect.right - canvasRect.left, 0, width);
+        const bottom = clamp(rect.bottom - canvasRect.top, 0, height);
+        if (right <= left || bottom <= top) return null;
+        return { x: left, y: top, width: right - left, height: bottom - top };
+      })
+      .filter(Boolean);
+  }
+
+  function isLogicDischarging() {
+    return view.classList.contains("co2-main-discharging") || view.classList.contains("co2-reserve-discharging");
+  }
+
+  function updateVisualDischargeWindow(now) {
+    const releaseActive = view.classList.contains(releaseClass);
+    if (releaseActive && !releaseWasActive) {
+      visualDischargeUntil = now + visualDischargeDurationMs;
+    }
+    if (!releaseActive) {
+      visualDischargeUntil = 0;
+    }
+    releaseWasActive = releaseActive;
+    return releaseActive;
+  }
+
+  function isVisualDischarging(now) {
+    return isLogicDischarging() || now < visualDischargeUntil;
+  }
+
+  function addParticle(source) {
+    const pressureSpread = 34 + Math.random() * 36;
+    particles.push({
+      x: width * source.x + (Math.random() - 0.5) * 10,
+      y: height * source.y + 2 + Math.random() * 5,
+      vx: (Math.random() - 0.5) * pressureSpread,
+      vy: 58 + Math.random() * 82,
+      drift: (Math.random() - 0.5) * 26,
+      radius: 10 + Math.random() * 14,
+      growth: 42 + Math.random() * 66,
+      life: 5.5 + Math.random() * 4.5,
+      age: 0,
+      alpha: 0.08 + Math.random() * 0.13
+    });
+  }
+
+  function drawHaze(active, discharging, dt) {
+    const target = active ? (discharging ? 0.62 : 0.44) : 0;
+    const rate = active ? 0.22 : 0.34;
+    hazeLevel += (target - hazeLevel) * Math.min(1, dt * rate);
+    if (hazeLevel <= 0.006) return;
+
+    const gradient = ctx.createLinearGradient(0, 0, 0, height);
+    gradient.addColorStop(0, `rgba(237, 248, 250, ${0.06 * hazeLevel})`);
+    gradient.addColorStop(0.45, `rgba(238, 248, 250, ${0.20 * hazeLevel})`);
+    gradient.addColorStop(1, `rgba(226, 242, 246, ${0.12 * hazeLevel})`);
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+  }
+
+  function drawParticle(particle) {
+    const t = Math.min(1, particle.age / particle.life);
+    const plume = Math.min(1, t * 3.2);
+    const fade = Math.max(0, 1 - t);
+    const radius = particle.radius + particle.growth * t;
+    const alpha = particle.alpha * plume * fade;
+    if (alpha <= 0.002) return;
+
+    const gradient = ctx.createRadialGradient(
+      particle.x,
+      particle.y,
+      0,
+      particle.x,
+      particle.y,
+      radius
+    );
+    gradient.addColorStop(0, `rgba(248, 253, 255, ${alpha})`);
+    gradient.addColorStop(0.38, `rgba(229, 243, 247, ${alpha * 0.52})`);
+    gradient.addColorStop(1, "rgba(220, 238, 242, 0)");
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawNozzlePlumes(now, discharging, nozzleSources) {
+    if (!discharging) return;
+    ctx.save();
+    ctx.filter = "blur(3px)";
+    nozzleSources.forEach((source, index) => {
+      const sx = width * source.x;
+      const sy = height * source.y + 5;
+      const pulse = 0.72 + Math.sin(now * 0.005 + index * 1.7) * 0.12;
+      for (let i = 0; i < 5; i += 1) {
+        const travel = i / 4;
+        const spread = 18 + travel * 70;
+        const down = 10 + travel * 145;
+        const drift = Math.sin(now * 0.0028 + index + i) * (8 + travel * 18);
+        const gradient = ctx.createRadialGradient(sx + drift, sy + down, 0, sx + drift, sy + down, spread);
+        gradient.addColorStop(0, `rgba(244, 252, 255, ${0.12 * pulse * (1 - travel * 0.45)})`);
+        gradient.addColorStop(0.45, `rgba(226, 242, 246, ${0.07 * pulse * (1 - travel * 0.35)})`);
+        gradient.addColorStop(1, "rgba(220, 238, 242, 0)");
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.ellipse(sx + drift, sy + down, spread * 0.78, spread * 1.1, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+    ctx.restore();
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+    lastTime = now;
+    const releaseActive = updateVisualDischargeWindow(now);
+    const discharging = isVisualDischarging(now);
+    const active = releaseActive || discharging;
+    const nozzleSources = getNozzleSources();
+    const containmentRects = getContainmentRects();
+
+    ctx.clearRect(0, 0, width, height);
+    if (containmentRects.length) {
+      ctx.save();
+      ctx.beginPath();
+      containmentRects.forEach((rect) => ctx.rect(rect.x, rect.y, rect.width, rect.height));
+      ctx.clip();
+    }
+    drawHaze(active, discharging, dt);
+    drawNozzlePlumes(now, discharging, nozzleSources);
+
+    if (discharging) {
+      spawnCarry += dt * 118;
+      while (spawnCarry >= 1) {
+        sourceIndex %= nozzleSources.length;
+        addParticle(nozzleSources[sourceIndex]);
+        sourceIndex = (sourceIndex + 1) % nozzleSources.length;
+        spawnCarry -= 1;
+      }
+    } else {
+      spawnCarry = 0;
+    }
+
+    for (let i = particles.length - 1; i >= 0; i -= 1) {
+      const particle = particles[i];
+      particle.age += dt;
+      particle.vx += particle.drift * dt;
+      particle.vy += 12 * dt;
+      particle.x += particle.vx * dt;
+      particle.y += particle.vy * dt;
+      drawParticle(particle);
+      if (particle.age >= particle.life || particle.y - particle.radius > height + 80) {
+        particles.splice(i, 1);
+      }
+    }
+
+    if (containmentRects.length) ctx.restore();
+
+    requestAnimationFrame(frame);
+  }
+
+  resizeCanvas();
+  if (window.ResizeObserver) {
+    new ResizeObserver(resizeCanvas).observe(canvas);
+  } else {
+    window.addEventListener("resize", resizeCanvas);
+  }
+  requestAnimationFrame(frame);
+}
+
+function setupLms100Co2SmokeCanvas() {
+  setupCo2SmokeCanvasEngine({
+    viewId: "lms100-view",
+    canvasId: "lms100-co2-smoke-canvas",
+    nozzleSelector: ".lms100-co2-piping .lms100-nozzle",
+    releaseClass: "lms100-co2-release-active"
+  });
+}
+
+function setupLm6000EqpCo2SmokeCanvas() {
+  setupCo2SmokeCanvasEngine({
+    viewId: "lm6000-view",
+    canvasId: "lm6000-eqp-co2-smoke-canvas",
+    nozzleSelector: ".allestec-co2-piping .co2-nozzle",
+    releaseClass: "lm6000-eqp-co2-release-active",
+    containmentSelector: ".allestec-package .allestec-enclosure"
+  });
+}
+
+function setupLm6000AllestecCo2SmokeCanvas() {
+  setupCo2SmokeCanvasEngine({
+    viewId: "lm6000-allestec-view",
+    canvasId: "lm6000-allestec-co2-smoke-canvas",
+    nozzleSelector: ".allestec-co2-piping .co2-nozzle",
+    releaseClass: "lm6000-allestec-co2-release-active",
+    containmentSelector: ".allestec-package .allestec-enclosure"
+  });
 }
 
 function updateLms100Co2Display() {
@@ -2844,6 +3111,7 @@ function renderAllestecCo2VisualState() {
   view.classList.toggle("co2-main-empty", allestecCo2Stage === "reserve" || allestecCo2Stage === "complete");
   view.classList.toggle("co2-reserve-discharging", allestecCo2Stage === "reserve");
   view.classList.toggle("co2-reserve-empty", allestecCo2Stage === "complete");
+  view.classList.toggle("lm6000-allestec-co2-release-active", ["main", "reserve", "complete"].includes(allestecCo2Stage));
 }
 
 async function openSelectedS3Profile() {
@@ -3313,7 +3581,7 @@ function updateBadges() {
     const type = (device.type || "").toLowerCase();
     badge.classList.remove("normal-badge", "lowgas-badge", "alarm-badge", "trouble-badge", "supervisory-badge", "offline-badge", "strobe-flash");
     badge.classList.add(`${getDeviceTier(device)}-badge`);
-    if ((type.includes("strobe") || type.includes("beacon")) && device.status === "Output Active" && device.value !== "Silenced") {
+    if ((type.includes("strobe") || type.includes("beacon")) && isVisualAlarmState(device) && device.value !== "Silenced") {
       badge.classList.add("strobe-flash");
     }
 
@@ -4565,37 +4833,173 @@ function saveAllestecLayoutState(state) {
   saveProjectDeviceLayoutState(state, "LM6000 Allestec");
 }
 
+function normalizeLayoutRotation(value) {
+  const numeric = Number(value) || 0;
+  return Math.max(-180, Math.min(180, Number(numeric.toFixed(1))));
+}
+
+function getSvgTextAnchorPoint(textElement) {
+  const readFirstNumber = (value) => {
+    const first = String(value || "").trim().split(/[\s,]+/)[0];
+    const numeric = Number(first);
+    return Number.isFinite(numeric) ? numeric : null;
+  };
+  let x = readFirstNumber(textElement.getAttribute("x"));
+  let y = readFirstNumber(textElement.getAttribute("y"));
+  if (x === null || y === null) {
+    try {
+      const box = textElement.getBBox();
+      if (x === null) x = box.x + box.width / 2;
+      if (y === null) y = box.y + box.height / 2;
+    } catch {
+      x = x ?? 0;
+      y = y ?? 0;
+    }
+  }
+  return { x: x ?? 0, y: y ?? 0 };
+}
+
+function keepLayoutTagTextHorizontal(element, rotation) {
+  if (!(element instanceof SVGElement)) return;
+  element.querySelectorAll("text").forEach((textElement) => {
+    if (textElement.dataset.layoutBaseTransform === undefined) {
+      textElement.dataset.layoutBaseTransform = textElement.getAttribute("transform") || "";
+    }
+    const baseTransform = textElement.dataset.layoutBaseTransform;
+    if (!rotation) {
+      if (baseTransform) {
+        textElement.setAttribute("transform", baseTransform);
+      } else {
+        textElement.removeAttribute("transform");
+      }
+      return;
+    }
+    const anchor = getSvgTextAnchorPoint(textElement);
+    const counterRotate = `rotate(${-rotation} ${anchor.x} ${anchor.y})`;
+    textElement.setAttribute("transform", `${baseTransform} ${counterRotate}`.trim());
+  });
+}
+
+function rotateLayoutBadgeSymbol(element, rotation) {
+  if (!(element instanceof SVGElement)) return;
+  Array.from(element.children).forEach((child) => {
+    if (!(child instanceof SVGElement)) return;
+    if (child.tagName.toLowerCase() === "text" || child.classList.contains("badge-hitbox")) return;
+    if (child.dataset.layoutBaseTransform === undefined) {
+      child.dataset.layoutBaseTransform = child.getAttribute("transform") || "";
+    }
+    const baseTransform = child.dataset.layoutBaseTransform;
+    if (!rotation) {
+      if (baseTransform) {
+        child.setAttribute("transform", baseTransform);
+      } else {
+        child.removeAttribute("transform");
+      }
+      return;
+    }
+    let cx = 0;
+    let cy = 0;
+    try {
+      const box = child.getBBox();
+      cx = box.x + box.width / 2;
+      cy = box.y + box.height / 2;
+    } catch {
+      cx = Number(child.getAttribute("x")) || 0;
+      cy = Number(child.getAttribute("y")) || 0;
+    }
+    child.setAttribute("transform", `${baseTransform} rotate(${rotation} ${cx} ${cy})`.trim());
+  });
+}
+
 function getAllestecDeviceTransform(element) {
   if (!(element instanceof SVGElement) || element.classList?.contains("allestec-html-device")) {
     const scaleMatch = /scale\(([-\d.]+)\)/.exec(element.style.transform || "");
+    const rotateMatch = /rotate\(([-\d.]+)deg\)/.exec(element.style.transform || "");
     return {
       x: parseFloat(element.style.left) || 0,
       y: parseFloat(element.style.top) || 0,
       scale: scaleMatch ? Number(scaleMatch[1]) : 1,
+      rotation: normalizeLayoutRotation(element.dataset.layoutRotation || (rotateMatch ? rotateMatch[1] : 0)),
       unit: "%",
     };
   }
   const transform = element.getAttribute("transform") || "";
   const translate = parseTranslate(transform);
   const scaleMatch = /scale\(([-\d.]+)\)/.exec(transform);
+  const rotateMatch = /rotate\(([-\d.]+)\)/.exec(transform);
   return {
     x: translate.x,
     y: translate.y,
     scale: scaleMatch ? Number(scaleMatch[1]) : 1,
+    rotation: normalizeLayoutRotation(element.dataset.layoutRotation || (rotateMatch ? rotateMatch[1] : 0)),
   };
 }
 
 function setAllestecDeviceTransform(element, state) {
+  const rotation = normalizeLayoutRotation(state.rotation);
+  element.dataset.layoutRotation = String(rotation);
   if (!(element instanceof SVGElement) || element.classList?.contains("allestec-html-device")) {
     const safeX = Math.max(-105, Math.min(108, Number(state.x) || 0));
     const safeY = Math.max(-15, Math.min(108, Number(state.y) || 0));
+    const scale = state.scale && state.scale !== 1 ? ` scale(${state.scale})` : "";
+    const rotate = rotation ? ` rotate(${rotation}deg)` : "";
     element.style.left = `${safeX}%`;
     element.style.top = `${safeY}%`;
-    element.style.transform = state.scale && state.scale !== 1 ? `scale(${state.scale})` : "";
+    element.style.transform = `${scale}${rotate}`.trim();
     return;
   }
   const scale = state.scale && state.scale !== 1 ? ` scale(${state.scale})` : "";
   element.setAttribute("transform", `translate(${state.x} ${state.y})${scale}`);
+  keepLayoutTagTextHorizontal(element, 0);
+  rotateLayoutBadgeSymbol(element, rotation);
+}
+
+function updateProjectRotationTools() {
+  const panel = document.getElementById("project-layout-rotate-tools");
+  if (!panel) return;
+  const enabled = allestecMoveMode;
+  panel.hidden = !enabled;
+  const selectedLabel = document.getElementById("project-layout-selected-device");
+  const rotationInput = document.getElementById("project-layout-rotation");
+  const rotationValue = document.getElementById("project-layout-rotation-value");
+  if (!enabled || !selectedProjectLayoutElement) {
+    if (selectedLabel) selectedLabel.textContent = enabled ? "Select device" : "";
+    if (rotationInput) rotationInput.value = "0";
+    if (rotationValue) rotationValue.textContent = "0 deg";
+    return;
+  }
+  const state = getAllestecDeviceTransform(selectedProjectLayoutElement);
+  const rotation = normalizeLayoutRotation(state.rotation);
+  if (selectedLabel) selectedLabel.textContent = selectedProjectLayoutElement.dataset.device || "Device";
+  if (rotationInput) rotationInput.value = String(rotation);
+  if (rotationValue) rotationValue.textContent = `${rotation} deg`;
+}
+
+function selectProjectLayoutElement(element) {
+  selectedProjectLayoutElement = element;
+  document.querySelectorAll(".allestec-selected-edit").forEach((item) => item.classList.remove("allestec-selected-edit"));
+  element?.classList.add("allestec-selected-edit");
+  updateProjectRotationTools();
+}
+
+function rotateSelectedProjectDevice(rotation) {
+  if (!allestecMoveMode || !selectedProjectLayoutElement) return;
+  const projectName = activeLayoutEditProject || getLayoutProjectName(selectedProject);
+  const saved = getProjectDeviceLayoutState(projectName);
+  const deviceId = selectedProjectLayoutElement.dataset.device;
+  const state = { ...(saved[deviceId] || {}), ...getAllestecDeviceTransform(selectedProjectLayoutElement) };
+  state.rotation = normalizeLayoutRotation(rotation);
+  setAllestecDeviceTransform(selectedProjectLayoutElement, state);
+  saved[deviceId] = getAllestecDeviceTransform(selectedProjectLayoutElement);
+  saveProjectDeviceLayoutState(saved, projectName);
+  setAllestecMoveStatus(`Rotated: ${deviceId} ${state.rotation} deg`);
+  updateProjectRotationTools();
+}
+
+function nudgeSelectedProjectDeviceRotation(delta) {
+  if (!selectedProjectLayoutElement) return;
+  const state = getAllestecDeviceTransform(selectedProjectLayoutElement);
+  rotateSelectedProjectDevice(state.rotation + delta);
 }
 
 function getProjectLayoutViewSelector(projectName = selectedProject) {
@@ -4666,8 +5070,10 @@ function setAllestecMoveMode(enabled, projectName = selectedProject) {
   if (toggle) toggle.textContent = enabled ? "MOVING ON" : "MOVE DEVICES";
   setAllestecMoveStatus(enabled ? `Drag tags in ${layoutProject}` : "");
   if (!enabled) {
+    selectedProjectLayoutElement = null;
     document.querySelectorAll(".allestec-selected-edit").forEach((item) => item.classList.remove("allestec-selected-edit"));
   }
+  updateProjectRotationTools();
 }
 
 function saveAndCloseAllestecDeviceEditMode() {
@@ -4728,7 +5134,7 @@ const projectCommsProfiles = {
       ["Controller", "FIRE-PANEL / EQP-FPP", "Serial Port 1", "RS485 / Modbus", "Controller reports all addressable devices", "No Allestec relay/I/O/4-20mA conversion modules"],
       ["EQP RTU Settings", "HMI PC", "COM12", "19200 baud / 8N1", "Slave ID 1", "USB-RS485 adapter to EQP Serial Port 1"],
       ["MODBUS to Global Memory", "HMI -> EQP", "00101-00121", "Test-Board EQP_Modbus.csv", "Common EQP write map", "Used for EQP projects only"],
-      ["LON", "Turbine gas", "Address #9-#11", "AE-6304A / AE-6304B / AE-6304C", "UD10 combustible gas detectors", "15% LEL alarm / 25% LEL shutdown"],
+      ["LON", "Turbine gas", "Address #9-#13", "AE-6304A / AE-6304B / AE-6304C / AE-6304D / AE-6304E", "UD10 combustible gas detectors", "15% LEL alarm / 25% LEL shutdown"],
       ["LON", "Generator gas", "Address #14", "AE-6313", "UD10 combustible gas detector", "15% LEL alarm / 25% LEL shutdown"],
       ["LON", "Exhaust IR gas", "Address #15-#16", "AE-3029 / AE-3030", "IR gas detectors", "5% LEL alarm / 10% LEL shutdown"],
       ["LON", "Flame detection", "Address #17-#21", "BE-6300 / 6302 / 6311 / 6335 / 6336", "X3301 flame detectors", "Fire alarm logic from S3"],
@@ -4805,21 +5211,21 @@ const allestecCommsMapDefaults = {
     ["4-20mA Module-1", "Panel 1", "AO1", "AE-6304A", "Gas detector simulation", "15/25% LEL"],
     ["4-20mA Module-1", "Panel 1", "AO2", "AE-6304B", "Gas detector simulation", "15/25% LEL"],
     ["4-20mA Module-1", "Panel 1", "AO3", "AE-6304C", "Gas detector simulation", "15/25% LEL"],
-    ["4-20mA Module-1", "Panel 1", "AO4", "AE-6313", "Generator gas simulation", "15/25% LEL"],
-    ["4-20mA Module-1", "Panel 1", "AO5", "AE-3029", "Extractor fan IR gas simulation", "5/10% LEL"],
-    ["4-20mA Module-1", "Panel 1", "AO6", "AE-3030", "Extractor fan IR gas simulation", "5/10% LEL"],
-    ["4-20mA Module-1", "Panel 1", "AO7", "SPARE", "Available analog output", "Not assigned"],
-    ["4-20mA Module-1", "Panel 1", "AO8", "SPARE", "Available analog output", "Not assigned"],
+    ["4-20mA Module-1", "Panel 1", "AO4", "AE-6304D", "Gas detector simulation", "15/25% LEL"],
+    ["4-20mA Module-1", "Panel 1", "AO5", "AE-6304E", "Gas detector simulation", "15/25% LEL"],
+    ["4-20mA Module-1", "Panel 1", "AO6", "AE-6313", "Generator gas simulation", "15/25% LEL"],
+    ["4-20mA Module-1", "Panel 1", "AO7", "AE-3029", "Extractor fan IR gas simulation", "5/10% LEL"],
+    ["4-20mA Module-1", "Panel 1", "AO8", "AE-3030", "Extractor fan IR gas simulation", "5/10% LEL"],
   ],
   analog2: [
     ["4-20mA Module-2", "Panel 2", "AO1", "AE-6304A", "Gas detector simulation", "15/25% LEL"],
     ["4-20mA Module-2", "Panel 2", "AO2", "AE-6304B", "Gas detector simulation", "15/25% LEL"],
     ["4-20mA Module-2", "Panel 2", "AO3", "AE-6304C", "Gas detector simulation", "15/25% LEL"],
-    ["4-20mA Module-2", "Panel 2", "AO4", "AE-6313", "Generator gas simulation", "15/25% LEL"],
-    ["4-20mA Module-2", "Panel 2", "AO5", "AE-3029", "Extractor fan IR gas simulation", "5/10% LEL"],
-    ["4-20mA Module-2", "Panel 2", "AO6", "AE-3030", "Extractor fan IR gas simulation", "5/10% LEL"],
-    ["4-20mA Module-2", "Panel 2", "AO7", "SPARE", "Available analog output", "Not assigned"],
-    ["4-20mA Module-2", "Panel 2", "AO8", "SPARE", "Available analog output", "Not assigned"],
+    ["4-20mA Module-2", "Panel 2", "AO4", "AE-6304D", "Gas detector simulation", "15/25% LEL"],
+    ["4-20mA Module-2", "Panel 2", "AO5", "AE-6304E", "Gas detector simulation", "15/25% LEL"],
+    ["4-20mA Module-2", "Panel 2", "AO6", "AE-6313", "Generator gas simulation", "15/25% LEL"],
+    ["4-20mA Module-2", "Panel 2", "AO7", "AE-3029", "Extractor fan IR gas simulation", "5/10% LEL"],
+    ["4-20mA Module-2", "Panel 2", "AO8", "AE-3030", "Extractor fan IR gas simulation", "5/10% LEL"],
   ],
   network: [
     ["Relay Module-1", "Panel 1", "TCP 4196", "192.168.1.200", "Modbus TCP / relay bridge", "On board panel relay outputs"],
@@ -4854,11 +5260,13 @@ const analogOutputByGasTag = {
   "AE-6304A": 0,
   "AE-6304B": 1,
   "AE-6304C": 2,
-  "AE-6313": 3,
-  "AE-3029": 4,
-  "LM6-AE-3029": 4,
-  "AE-3030": 5,
-  "LM6-AE-3030": 5,
+  "AE-6304D": 3,
+  "AE-6304E": 4,
+  "AE-6313": 5,
+  "AE-3029": 6,
+  "LM6-AE-3029": 6,
+  "AE-3030": 7,
+  "LM6-AE-3030": 7,
 };
 let gasAnalogWriteTimer = null;
 let allestecIoPollTimer = null;
@@ -5727,8 +6135,7 @@ function beginAllestecDeviceDrag(event, badge) {
   event.preventDefault();
   event.stopPropagation();
 
-  document.querySelectorAll(".allestec-selected-edit").forEach((item) => item.classList.remove("allestec-selected-edit"));
-  badge.classList.add("allestec-selected-edit");
+  selectProjectLayoutElement(badge);
   setAllestecMoveStatus(`Moving: ${badge.dataset.device}`);
 
   if (badge.classList.contains("allestec-html-device")) {
@@ -5745,6 +6152,7 @@ function beginAllestecDeviceDrag(event, badge) {
       originalX: original.x,
       originalY: original.y,
       scale: original.scale,
+      rotation: original.rotation,
     };
     return;
   }
@@ -5759,6 +6167,7 @@ function beginAllestecDeviceDrag(event, badge) {
     originalX: original.x,
     originalY: original.y,
     scale: original.scale,
+    rotation: original.rotation,
   };
 }
 
@@ -5933,6 +6342,10 @@ document.getElementById("allestec-graphic-edit-toggle")?.addEventListener("click
 document.getElementById("allestec-save-layout")?.addEventListener("click", saveAndCloseAllestecDeviceEditMode);
 document.getElementById("project-save-layout")?.addEventListener("click", saveAndCloseAllestecDeviceEditMode);
 document.getElementById("allestec-reset-layout")?.addEventListener("click", resetAllestecDevicePositions);
+document.getElementById("project-layout-rotation")?.addEventListener("input", (event) => rotateSelectedProjectDevice(event.target.value));
+document.getElementById("project-layout-rotate-left")?.addEventListener("click", () => nudgeSelectedProjectDeviceRotation(-5));
+document.getElementById("project-layout-rotate-right")?.addEventListener("click", () => nudgeSelectedProjectDeviceRotation(5));
+document.getElementById("project-layout-rotation-reset")?.addEventListener("click", () => rotateSelectedProjectDevice(0));
 document.querySelectorAll(".selectable-comms-card").forEach((button) => {
   button.addEventListener("click", () => selectCommsModule(button.dataset.commsModule));
 });
@@ -6177,6 +6590,7 @@ window.addEventListener("mousemove", (event) => {
         x: Number((allestecDragState.originalX + ((event.clientX - allestecDragState.startClientX) / allestecDragState.parentWidth) * 100).toFixed(2)),
         y: Number((allestecDragState.originalY + ((event.clientY - allestecDragState.startClientY) / allestecDragState.parentHeight) * 100).toFixed(2)),
         scale: allestecDragState.scale,
+        rotation: allestecDragState.rotation,
         unit: "%",
       };
       setAllestecDeviceTransform(allestecDragState.element, state);
@@ -6188,6 +6602,7 @@ window.addEventListener("mousemove", (event) => {
       x: Number((allestecDragState.originalX + point.x - allestecDragState.startX).toFixed(1)),
       y: Number((allestecDragState.originalY + point.y - allestecDragState.startY).toFixed(1)),
       scale: allestecDragState.scale,
+      rotation: allestecDragState.rotation,
     };
     setAllestecDeviceTransform(allestecDragState.element, state);
     return;
@@ -6215,6 +6630,7 @@ window.addEventListener("mouseup", () => {
     saved[allestecDragState.element.dataset.device] = getAllestecDeviceTransform(allestecDragState.element);
     saveProjectDeviceLayoutState(saved, projectName);
     setAllestecMoveStatus(`Saved: ${allestecDragState.element.dataset.device}`);
+    updateProjectRotationTools();
     allestecDragState = null;
     return;
   }
@@ -6378,6 +6794,9 @@ async function initializeHmi() {
   prepareHornAudioOnFirstInteraction();
   setInterval(updateClock, 1000);
   setupLm6000SketchCanvas();
+  setupLm6000EqpCo2SmokeCanvas();
+  setupLm6000AllestecCo2SmokeCanvas();
+  setupLms100Co2SmokeCanvas();
   window.addEventListener("resize", resizeLm6000SketchCanvas);
   await loadSlideshow();
   await loadDeviceDatabase();
